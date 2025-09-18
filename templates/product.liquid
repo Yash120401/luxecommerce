@@ -1,0 +1,2255 @@
+<style>
+    .media-feature-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background: var(--color-background);
+    color: var(--color-text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.875rem;
+  }
+
+  .media-feature-btn:hover {
+    background: var(--color-accent);
+    color: white;
+    border-color: var(--color-accent);
+  }
+
+  /* Product Share */
+  .product-share {
+    position: relative;
+  }
+
+  .share-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-large);
+    padding: 0.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 10;
+  }
+
+  .share-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .share-options {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .share-option {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: var(--color-background-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  .share-option:hover {
+    background: var(--color-accent);
+    color: white;
+  }
+
+  /* Product Info */
+  .product-info {
+    padding-left: 2rem;
+  }
+
+  .product-header {
+    margin-bottom: 2rem;
+  }
+
+  .product-vendor {
+    margin-bottom: 0.5rem;
+  }
+
+  .vendor-link {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
+  }
+
+  .vendor-link:hover {
+    color: var(--color-accent);
+  }
+
+  .product-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  /* Reviews Summary */
+  .product-reviews-summary {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .reviews-stars {
+    display: flex;
+    gap: 0.125rem;
+  }
+
+  .star {
+    color: #ffd700;
+    font-size: 1rem;
+  }
+
+  .reviews-count {
+    color: var(--color-text-light);
+    font-size: 0.875rem;
+  }
+
+  .reviews-link {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-size: 0.875rem;
+  }
+
+  .reviews-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Product Price */
+  .product-price {
+    margin-bottom: 1.5rem;
+  }
+
+  .price-wrapper {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+  }
+
+  .price {
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  .price--current {
+    color: var(--color-accent);
+  }
+
+  .price--compare {
+    color: var(--color-text-light);
+    text-decoration: line-through;
+    font-size: 1.25rem;
+  }
+
+  .price-badge--sale {
+    padding: 0.25rem 0.75rem;
+    background: var(--color-accent);
+    color: white;
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .unit-price {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+  }
+
+  /* Product Badges */
+  .product-badges {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .product-badge {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    border-radius: var(--border-radius);
+    color: white;
+    letter-spacing: 0.5px;
+  }
+
+  .product-badge--sold-out {
+    background: var(--color-text-light);
+  }
+
+  .product-badge--sale {
+    background: var(--color-accent);
+  }
+
+  .product-badge--new {
+    background: var(--color-gold);
+    color: var(--color-primary);
+  }
+
+  .product-badge--custom {
+    background: var(--color-primary);
+  }
+
+  /* Product Form */
+  .product-form {
+    margin-bottom: 2rem;
+  }
+
+  .product-variants {
+    margin-bottom: 1.5rem;
+  }
+
+  .product-option {
+    margin-bottom: 1rem;
+  }
+
+  .option-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .option-value {
+    color: var(--color-accent);
+  }
+
+  /* Color Swatches */
+  .option-swatches {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .option-input--swatch {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .option-swatch {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .option-swatch::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .option-input--swatch:checked + .option-swatch {
+    border-color: var(--color-accent);
+    transform: scale(1.1);
+  }
+
+  /* Size Buttons */
+  .option-buttons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .option-input--button {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .option-button {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background: var(--color-background);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    min-width: 50px;
+    text-align: center;
+  }
+
+  .option-input--button:checked + .option-button {
+    background: var(--color-accent);
+    color: white;
+    border-color: var(--color-accent);
+  }
+
+  .option-button:hover {
+    border-color: var(--color-accent);
+  }
+
+  /* Select Dropdown */
+  .option-select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background: var(--color-background);
+    font-size: 1rem;
+  }
+
+  .option-select:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  /* Quantity Selector */
+  .product-quantity {
+    margin-bottom: 1.5rem;
+  }
+
+  .quantity-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .quantity-selector {
+    display: flex;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    width: fit-content;
+  }
+
+  .quantity-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: var(--color-background-alt);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+  }
+
+  .quantity-btn:hover {
+    background: var(--color-accent);
+    color: white;
+  }
+
+  .quantity-input {
+    width: 60px;
+    height: 40px;
+    border: none;
+    text-align: center;
+    font-size: 1rem;
+    -moz-appearance: textfield;
+  }
+
+  .quantity-input::-webkit-outer-spin-button,
+  .quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* Form Buttons */
+  .product-form-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .product-form__cart-submit {
+    position: relative;
+    min-height: 50px;
+  }
+
+  .btn-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Product Actions */
+  .product-actions {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .product-action {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background: var(--color-background);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: var(--color-text);
+    font-size: 0.875rem;
+  }
+
+  .product-action:hover {
+    background: var(--color-accent);
+    color: white;
+    border-color: var(--color-accent);
+  }
+
+  .product-action.active {
+    background: var(--color-accent);
+    color: white;
+    border-color: var(--color-accent);
+  }
+
+  .wishlist-icon--filled {
+    display: none;
+  }
+
+  .product-action--wishlist.active .wishlist-icon--empty {
+    display: none;
+  }
+
+  .product-action--wishlist.active .wishlist-icon--filled {
+    display: block;
+  }
+
+  /* Product Features */
+  .product-features {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: var(--color-background-alt);
+    border-radius: var(--border-radius);
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+  }
+
+  .feature-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .feature-icon {
+    color: var(--color-accent);
+  }
+
+  /* Product Tabs */
+  .product-tabs {
+    border-top: 1px solid var(--color-border);
+    padding-top: 2rem;
+  }
+
+  .tabs-nav {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--color-border);
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    padding: 1rem 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-light);
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    position: relative;
+  }
+
+  .tab-btn--active {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+
+  .tab-count {
+    margin-left: 0.5rem;
+    padding: 0.125rem 0.5rem;
+    background: var(--color-accent);
+    color: white;
+    border-radius: 12px;
+    font-size: 0.75rem;
+  }
+
+  .tab-content {
+    display: none;
+  }
+
+  .tab-content--active {
+    display: block;
+  }
+
+  /* Product Description */
+  .product-description {
+    line-height: 1.7;
+  }
+
+  .product-description h1,
+  .product-description h2,
+  .product-description h3,
+  .product-description h4,
+  .product-description h5,
+  .product-description h6 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .product-description p {
+    margin-bottom: 1rem;
+  }
+
+  .product-description ul,
+  .product-description ol {
+    margin-bottom: 1rem;
+    padding-left: 2rem;
+  }
+
+  .product-description li {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Product Tags */
+  .product-tags {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .tags-list {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+
+  .product-tag {
+    padding: 0.25rem 0.75rem;
+    background: var(--color-background-alt);
+    color: var(--color-text-light);
+    border-radius: var(--border-radius);
+    font-size: 0.875rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .product-tag:hover {
+    background: var(--color-accent);
+    color: white;
+  }
+
+  /* Specifications */
+  .product-specs {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .spec-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .spec-row:last-child {
+    border-bottom: none;
+  }
+
+  .spec-label {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .spec-value {
+    color: var(--color-text-light);
+  }
+
+  /* Shipping Info */
+  .shipping-info h4 {
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+  }
+
+  .shipping-info h4:first-child {
+    margin-top: 0;
+  }
+
+  .shipping-info ul {
+    margin-bottom: 2rem;
+    padding-left: 1.5rem;
+  }
+
+  .shipping-info li {
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+  }
+
+  /* Reviews */
+  .product-reviews {
+    min-height: 300px;
+  }
+
+  .reviews-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    color: var(--color-text-light);
+  }
+
+  /* Sticky Cart */
+  .sticky-cart {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid var(--color-border);
+    box-shadow: var(--shadow-large);
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+    display: none;
+  }
+
+  .sticky-cart.active {
+    transform: translateY(0);
+  }
+
+  .sticky-cart-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .sticky-cart-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sticky-cart-image {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+    flex-shrink: 0;
+  }
+
+  .sticky-cart-details {
+    min-width: 0;
+  }
+
+  .sticky-cart-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sticky-cart-price {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .sticky-cart-btn {
+    padding: 0.75rem 1.5rem;
+    white-space: nowrap;
+  }
+
+  /* Related Products */
+  .related-products-section {
+    margin-top: 4rem;
+    padding: 4rem 0;
+    background: var(--color-background-alt);
+  }
+
+  /* Responsive Design */
+  @media (max-width: 968px) {
+    .product-layout {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .product-info {
+      padding-left: 0;
+    }
+
+    .product-media {
+      position: static;
+    }
+
+    .sticky-cart {
+      display: block;
+    }
+
+    .tabs-nav {
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .product-actions {
+      justify-content: center;
+    }
+
+    .quantity-selector {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .product-title {
+      font-size: 1.5rem;
+    }
+
+    .price {
+      font-size: 1.5rem;
+    }
+
+    .price--compare {
+      font-size: 1.125rem;
+    }
+
+    .product-form-buttons {
+      position: sticky;
+      bottom: 0;
+      background: white;
+      padding: 1rem 0;
+      margin: 1rem -1rem 0;
+      border-top: 1px solid var(--color-border);
+    }
+  }
+
+  /* Loading Spinner */
+  .loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .loading-spinner {
+      animation: none;
+    }
+    
+    * {
+      transition: none !important;
+    }
+  }
+</style>
+
+<!-- Product JavaScript -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    new ProductPage();
+  });
+
+  class ProductPage {
+    constructor() {
+      this.product = {{ product | json }};
+      this.currentVariant = {{ current_variant | json }};
+      this.productForm = document.querySelector('[data-product-form]');
+      this.variantIdInput = document.querySelector('[data-variant-id]');
+      this.priceContainer = document.querySelector('[data-price-container]');
+      this.mediaMain = document.querySelector('[data-media-main]');
+      this.thumbnails = document.querySelectorAll('[data-thumbnail]');
+      this.stickyCart = document.querySelector('[data-sticky-cart]');
+      
+      this.init();
+    }
+
+    init() {
+      this.initVariantSelection();
+      this.initMediaGallery();
+      this.initProductForm();
+      this.initTabs();
+      this.initQuantitySelector();
+      this.initStickyCart();
+      this.initProductActions();
+      this.initShare();
+      this.trackProductView();
+      
+      // Initialize premium features
+      this.initSmartInventory();
+      this.initRecommendations();
+      this.initReviews();
+    }
+
+    initVariantSelection() {
+      // Handle variant option changes
+      document.addEventListener('change', (e) => {
+        if (e.target.matches('[name^="options["]')) {
+          this.handleVariantChange();
+        }
+      });
+    }
+
+    handleVariantChange() {
+      const selectedOptions = Array.from(
+        this.productForm.querySelectorAll('[name^="options["]')
+      ).map(select => {
+        if (select.type === 'radio') {
+          const checked = this.productForm.querySelector(`[name="${select.name}"]:checked`);
+          return checked ? checked.value : '';
+        }
+        return select.value;
+      });
+
+      // Find matching variant
+      const matchingVariant = this.product.variants.find(variant => {
+        return variant.options.every((option, index) => {
+          return option === selectedOptions[index];
+        });
+      });
+
+      if (matchingVariant) {
+        this.updateVariant(matchingVariant);
+      }
+    }
+
+    updateVariant(variant) {
+      this.currentVariant = variant;
+      
+      // Update variant ID
+      this.variantIdInput.value = variant.id;
+      
+      // Update price
+      this.updatePrice(variant);
+      
+      // Update availability
+      this.updateAvailability(variant);
+      
+      // Update media
+      this.updateMedia(variant);
+      
+      // Update URL
+      this.updateURL(variant);
+    }
+
+    updatePrice(variant) {
+      const currentPrice = this.priceContainer.querySelector('[data-current-price]');
+      const comparePrice = this.priceContainer.querySelector('[data-compare-price]');
+      const stickyPrice = document.querySelector('[data-sticky-price]');
+      
+      if (currentPrice) {
+        currentPrice.textContent = this.formatMoney(variant.price);
+      }
+      
+      if (stickyPrice) {
+        stickyPrice.textContent = this.formatMoney(variant.price);
+      }
+      
+      if (comparePrice) {
+        if (variant.compare_at_price && variant.compare_at_price > variant.price) {
+          comparePrice.textContent = this.formatMoney(variant.compare_at_price);
+          comparePrice.style.display = 'inline';
+          this.priceContainer.classList.add('price-wrapper--on-sale');
+        } else {
+          comparePrice.style.display = 'none';
+          this.priceContainer.classList.remove('price-wrapper--on-sale');
+        }
+      }
+    }
+
+    updateAvailability(variant) {
+      const addToCartBtn = this.productForm.querySelector('[type="submit"]');
+      const btnText = addToCartBtn.querySelector('.btn-text');
+      
+      if (variant.available) {
+        addToCartBtn.disabled = false;
+        btnText.textContent = '{{ "products.product.add_to_cart" | t }}';
+        addToCartBtn.classList.remove('button--sold-out');
+      } else {
+        addToCartBtn.disabled = true;
+        btnText.textContent = '{{ "products.product.sold_out" | t }}';
+        addToCartBtn.classList.add('button--sold-out');
+      }
+    }
+
+    updateMedia(variant) {
+      if (variant.featured_media && this.mediaMain) {
+        // Update main image
+        const mainImage = this.mediaMain.querySelector('img');
+        if (mainImage) {
+          mainImage.src = this.getImageUrl(variant.featured_media.src, 800);
+        }
+        
+        // Update active thumbnail
+        this.thumbnails.forEach(thumb => {
+          thumb.classList.toggle('thumbnail--active', 
+            thumb.dataset.thumbnail === variant.featured_media.id.toString()
+          );
+        });
+      }
+    }
+
+    updateURL(variant) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('variant', variant.id);
+      window.history.replaceState({}, '', url.toString());
+    }
+
+    initMediaGallery() {
+      // Thumbnail clicks
+      this.thumbnails.forEach(thumbnail => {
+        thumbnail.addEventListener('click', () => {
+          this.switchMedia(thumbnail.dataset.thumbnail);
+        });
+      });
+
+      // Navigation arrows
+      const prevBtn = document.querySelector('[data-media-prev]');
+      const nextBtn = document.querySelector('[data-media-next]');
+      
+      prevBtn?.addEventListener('click', () => this.navigateMedia(-1));
+      nextBtn?.addEventListener('click', () => this.navigateMedia(1));
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.target.closest('.product-media')) {
+          if (e.key === 'ArrowLeft') this.navigateMedia(-1);
+          if (e.key === 'ArrowRight') this.navigateMedia(1);
+        }
+      });
+    }
+
+    switchMedia(mediaId) {
+      const media = this.product.media.find(m => m.id.toString() === mediaId);
+      if (!media) return;
+
+      // Update main display
+      this.updateMainMedia(media);
+      
+      // Update thumbnails
+      this.thumbnails.forEach(thumb => {
+        thumb.classList.toggle('thumbnail--active', 
+          thumb.dataset.thumbnail === mediaId
+        );
+      });
+    }
+
+    navigateMedia(direction) {
+      const activeThumbnail = document.querySelector('.thumbnail--active');
+      if (!activeThumbnail) return;
+
+      const currentIndex = Array.from(this.thumbnails).indexOf(activeThumbnail);
+      const nextIndex = currentIndex + direction;
+      
+      if (nextIndex >= 0 && nextIndex < this.thumbnails.length) {
+        const nextThumbnail = this.thumbnails[nextIndex];
+        this.switchMedia(nextThumbnail.dataset.thumbnail);
+      }
+    }
+
+    updateMainMedia(media) {
+      const mainContainer = this.mediaMain;
+      
+      switch (media.media_type) {
+        case 'image':
+          mainContainer.innerHTML = `
+            <img src="${this.getImageUrl(media.src, 800)}" 
+                 alt="${media.alt || ''}" 
+                 class="product-image">
+          `;
+          break;
+        case 'video':
+          mainContainer.innerHTML = `
+            <video controls poster="${this.getImageUrl(media.preview_image.src, 800)}">
+              <source src="${media.sources[0].url}" type="${media.sources[0].mime_type}">
+            </video>
+          `;
+          break;
+        case 'model':
+          if (window.premiumFeatures?.product3DViewer) {
+            mainContainer.innerHTML = `
+              <div class="product-3d-viewer" 
+                   data-3d-viewer 
+                   data-model-url="${media.sources[1].url}">
+                <img src="${this.getImageUrl(media.preview_image.src, 800)}" 
+                     alt="${media.alt || ''}" 
+                     class="model-preview">
+                <button class="view-3d-btn">
+                  <span>View in 3D</span>
+                </button>
+              </div>
+            `;
+            
+            const viewer = mainContainer.querySelector('[data-3d-viewer]');
+            window.premiumFeatures.product3DViewer.initViewer(viewer);
+          }
+          break;
+      }
+    }
+
+    initProductForm() {
+      this.productForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await this.handleAddToCart();
+      });
+    }
+
+    async handleAddToCart() {
+      const addButton = this.productForm.querySelector('[type="submit"]');
+      const btnText = addButton.querySelector('.btn-text');
+      const btnLoading = addButton.querySelector('.btn-loading');
+      
+      // Show loading state
+      addButton.disabled = true;
+      btnText.style.display = 'none';
+      btnLoading.style.display = 'flex';
+      
+      const formData = new FormData(this.productForm);
+      
+      try {
+        const response = await fetch('/cart/add.js', {
+          method: 'POST',
+          body: formData
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          // Success
+          this.showAddToCartSuccess();
+          
+          // Update cart count
+          if (window.theme?.cart) {
+            window.theme.cart.fetchCartCount();
+          }
+          
+          // Dispatch event
+          document.dispatchEvent(new CustomEvent('cart:item-added', {
+            detail: { item: data }
+          }));
+        } else {
+          throw new Error(data.description || 'Failed to add to cart');
+        }
+      } catch (error) {
+        this.showAddToCartError(error.message);
+      } finally {
+        // Reset button
+        addButton.disabled = false;
+        btnText.style.display = 'block';
+        btnLoading.style.display = 'none';
+      }
+    }
+
+    showAddToCartSuccess() {
+      // You can customize this notification
+      this.showNotification('Added to cart successfully!', 'success');
+    }
+
+    showAddToCartError(message) {
+      this.showNotification(message || 'Failed to add to cart', 'error');
+    }
+
+    initTabs() {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const tabId = button.dataset.tab;
+          
+          // Update buttons
+          tabButtons.forEach(btn => btn.classList.remove('tab-btn--active'));
+          button.classList.add('tab-btn--active');
+          
+          // Update content
+          tabContents.forEach(content => {
+            content.classList.toggle('tab-content--active', 
+              content.dataset.tabContent === tabId
+            );
+          });
+        });
+      });
+    }
+
+    initQuantitySelector() {
+      const minusBtn = document.querySelector('[data-quantity-minus]');
+      const plusBtn = document.querySelector('[data-quantity-plus]');
+      const quantityInput = document.querySelector('[data-quantity-input]');
+
+      minusBtn?.addEventListener('click', () => {
+        const currentValue = parseInt(quantityInput.value) || 1;
+        if (currentValue > 1) {
+          quantityInput.value = currentValue - 1;
+        }
+      });
+
+      plusBtn?.addEventListener('click', () => {
+        const currentValue = parseInt(quantityInput.value) || 1;
+        quantityInput.value = currentValue + 1;
+      });
+
+      // Validate input
+      quantityInput?.addEventListener('input', () => {
+        const value = parseInt(quantityInput.value);
+        if (isNaN(value) || value < 1) {
+          quantityInput.value = 1;
+        }
+      });
+    }
+
+    initStickyCart() {
+      if (!this.stickyCart) return;
+
+      const stickyAddBtn = document.querySelector('[data-sticky-add-to-cart]');
+      
+      // Handle sticky cart add to cart
+      stickyAddBtn?.addEventListener('click', () => {
+        this.handleAddToCart();
+      });
+
+      // Show/hide sticky cart based on scroll
+      let lastScrollY = 0;
+      const productForm = this.productForm;
+      
+      window.addEventListener('scroll', () => {
+        const currentScrollY = window.scrollY;
+        const productFormRect = productForm.getBoundingClientRect();
+        const isProductFormVisible = productFormRect.bottom > 0;
+
+        if (window.innerWidth <= 968) { // Mobile only
+          if (!isProductFormVisible && currentScrollY > lastScrollY) {
+            this.stickyCart.classList.add('active');
+          } else if (isProductFormVisible) {
+            this.stickyCart.classList.remove('active');
+          }
+        }
+
+        lastScrollY = currentScrollY;
+      });
+    }
+
+    initProductActions() {
+      // Wishlist
+      const wishlistBtn = document.querySelector('[data-wishlist-toggle]');
+      wishlistBtn?.addEventListener('click', () => {
+        this.toggleWishlist();
+      });
+
+      // Compare
+      const compareBtn = document.querySelector('[data-compare-product]');
+      compareBtn?.addEventListener('click', () => {
+        this.toggleCompare();
+      });
+
+      // Initialize wishlist state
+      this.updateWishlistState();
+    }
+
+    toggleWishlist() {
+      try {
+        const wishlistItems = JSON.parse(localStorage.getItem('wishlist') || '[]');
+        const productId = this.product.id.toString();
+        const index = wishlistItems.indexOf(productId);
+        
+        if (index > -1) {
+          wishlistItems.splice(index, 1);
+          this.showNotification('Removed from wishlist', 'info');
+        } else {
+          wishlistItems.push(productId);
+          this.showNotification('Added to wishlist', 'success');
+        }
+        
+        localStorage.setItem('wishlist', JSON.stringify(wishlistItems));
+        this.updateWishlistState();
+      } catch (error) {
+        console.error('Wishlist error:', error);
+      }
+    }
+
+    updateWishlistState() {
+      try {
+        const wishlistItems = JSON.parse(localStorage.getItem('wishlist') || '[]');
+        const productId = this.product.id.toString();
+        const wishlistBtn = document.querySelector('[data-wishlist-toggle]');
+        
+        if (wishlistBtn) {
+          wishlistBtn.classList.toggle('active', wishlistItems.includes(productId));
+        }
+      } catch (error) {
+        console.error('Wishlist state error:', error);
+      }
+    }
+
+    toggleCompare() {
+      if (window.theme?.compare) {
+        window.theme.compare.toggle(this.product.id);
+      }
+    }
+
+    initShare() {
+      const shareToggle = document.querySelector('[data-share-toggle]');
+      const shareDropdown = document.querySelector('[data-share-dropdown]');
+      
+      shareToggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        shareDropdown.classList.toggle('active');
+      });
+
+      // Share options
+      document.querySelectorAll('[data-share]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          this.handleShare(btn.dataset.share);
+        });
+      });
+
+      // Close dropdown on outside click
+      document.addEventListener('click', () => {
+        shareDropdown?.classList.remove('active');
+      });
+    }
+
+    handleShare(platform) {
+      const url = encodeURIComponent(window.location.href);
+      const title = encodeURIComponent(this.product.title);
+      const image = encodeURIComponent(this.getImageUrl(this.product.featured_media.src, 600));
+
+      switch (platform) {
+        case 'facebook':
+          window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+          break;
+        case 'twitter':
+          window.open(`https://twitter.com/intent/tweet?url=${url}&text=${title}`, '_blank');
+          break;
+        case 'pinterest':
+          window.open(`https://pinterest.com/pin/create/button/?url=${url}&media=${image}&description=${title}`, '_blank');
+          break;
+        case 'copy':
+          navigator.clipboard.writeText(window.location.href).then(() => {
+            this.showNotification('Link copied to clipboard!', 'success');
+          });
+          break;
+      }
+    }
+
+    initSmartInventory() {
+      const inventoryElement = document.querySelector('[data-smart-inventory]');
+      if (inventoryElement && window.premiumFeatures?.smartInventory) {
+        window.premiumFeatures.smartInventory.initInventoryWidget(inventoryElement);
+      }
+    }
+
+    initRecommendations() {
+      const recommendationsContainer = document.querySelector('[data-ai-recommendations]');
+      if (recommendationsContainer && window.premiumFeatures?.aiRecommendations) {
+        window.premiumFeatures.aiRecommendations.loadRecommendations(recommendationsContainer);
+      }
+    }
+
+    initReviews() {
+      const reviewsContainer = document.querySelector('[data-product-reviews]');
+      if (reviewsContainer && window.productReviews) {
+        window.productReviews.init(this.product.id);
+      }
+    }
+
+    trackProductView() {
+      // Track for recently viewed
+      if (window.theme?.recentlyViewed) {
+        window.theme.recentlyViewed.addProduct(this.product.handle);
+      }
+
+      // Track for AI recommendations
+      if (window.premiumFeatures?.aiRecommendations) {
+        window.premiumFeatures.aiRecommendations.recordBehavior('viewedProducts', {
+          handle: this.product.handle,
+          timestamp: Date.now(),
+          url: window.location.href
+        });
+      }
+
+      // Analytics tracking
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'view_item', {
+          currency: '{{ cart.currency.iso_code }}',
+          value: this.currentVariant.price / 100,
+          items: [{
+            item_id: this.product.id,
+            item_name: this.product.title,
+            item_category: this.product.product_type,
+            item_brand: this.product.vendor,
+            price: this.currentVariant.price / 100,
+            quantity: 1
+          }]
+        });
+      }
+    }
+
+    // Utility methods
+    formatMoney(amount) {
+      return new Intl.NumberFormat('{{ request.locale.iso_code }}', {
+        style: 'currency',
+        currency: '{{ cart.currency.iso_code }}'
+      }).format(amount / 100);
+    }
+
+    getImageUrl(src, width) {
+      if (!src) return '';
+      
+      // Shopify image URL transformation
+      const url = src.replace(/\.(jpg|jpeg|gif|png|bmp|bitmap|tiff|tif)(\?.*)?$/i, 
+        `_${width}x.$1$2`);
+      return url;
+    }
+
+    showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `notification notification--${type}`;
+      notification.innerHTML = `
+        <div class="notification-content">
+          <span class="notification-message">${message}</span>
+          <button class="notification-close">&times;</button>
+        </div>
+      `;
+
+      // Style the notification
+      Object.assign(notification.style, {
+        position: 'fixed',
+        top: '2rem',
+        right: '2rem',
+        padding: '1rem 1.5rem',
+        background: this.getNotificationColor(type),
+        color: 'white',
+        borderRadius: 'var(--border-radius)',
+        boxShadow: 'var(--shadow-large)',
+        zIndex: '10000',
+        transform: 'translateX(100%)',
+        transition: 'transform 0.3s ease',
+        maxWidth: '300px'
+      });
+
+      document.body.appendChild(notification);
+
+      // Close button
+      notification.querySelector('.notification-close').addEventListener('click', () => {
+        this.closeNotification(notification);
+      });
+
+      // Auto close
+      setTimeout(() => {
+        this.closeNotification(notification);
+      }, 5000);
+
+      // Animate in
+      requestAnimationFrame(() => {
+        notification.style.transform = 'translateX(0)';
+      });
+    }
+
+    getNotificationColor(type) {
+      switch (type) {
+        case 'success': return '#28a745';
+        case 'error': return '#dc3545';
+        case 'warning': return '#ffc107';
+        default: return '#17a2b8';
+      }
+    }
+
+    closeNotification(notification) {
+      notification.style.transform = 'translateX(100%)';
+      setTimeout(() => {
+        if (notification.parentNode) {
+          notification.remove();
+        }
+      }, 300);
+    }
+  }
+
+  // Initialize product media snippet rendering
+  window.ProductMedia = {
+    render: function(media, options = {}) {
+      const { enableZoom = true, enable3D = true, enableVideo = true } = options;
+      
+      switch (media.media_type) {
+        case 'image':
+          return `
+            <div class="product-image-container ${enableZoom ? 'zoomable' : ''}">
+              <img src="${media.src}" 
+                   alt="${media.alt || ''}" 
+                   class="product-image"
+                   ${enableZoom ? 'data-zoom' : ''}>
+            </div>
+          `;
+        case 'video':
+          if (enableVideo) {
+            return `
+              <div class="product-video-container">
+                <video controls poster="${media.preview_image.src}">
+                  <source src="${media.sources[0].url}" type="${media.sources[0].mime_type}">
+                </video>
+              </div>
+            `;
+          }
+          break;
+        case 'model':
+          if (enable3D) {
+            return `
+              <div class="product-3d-container" data-3d-viewer data-model-url="${media.sources[1].url}">
+                <img src="${media.preview_image.src}" 
+                     alt="${media.alt || ''}" 
+                     class="model-preview">
+                <button class="view-3d-btn">View in 3D</button>
+              </div>
+            `;
+          }
+          break;
+      }
+      
+      return `<div class="media-placeholder">Media not supported</div>`;
+    }
+  };
+</script>
+
+<!-- Product Media Snippet Placeholder -->
+<!-- This would normally be a separate snippet file -->
+{% comment %}
+  snippets/product-media.liquid would contain:
+  
+  {%- case media.media_type -%}
+    {%- when 'image' -%}
+      <div class="product-image-container{% if enable_zoom %} zoomable{% endif %}">
+        <img src="{{ media | image_url: width: 800 }}" 
+             alt="{{ media.alt | escape }}" 
+             class="product-image"
+             {% if enable_zoom %}data-zoom{% endif %}>
+      </div>
+    {%- when 'video' -%}
+      {%- if enable_video -%}
+        <div class="product-video-container">
+          <video controls poster="{{ media.preview_image | image_url: width: 800 }}">
+            {%- for source in media.sources -%}
+              <source src="{{ source.url }}" type="{{ source.mime_type }}">
+            {%- endfor -%}
+          </video>
+        </div>
+      {%- endif -%}
+    {%- when 'model' -%}
+      {%- if enable_3d -%}
+        <div class="product-3d-container" 
+             data-3d-viewer 
+             data-model-url="{{ media.sources[1].url }}">
+          <img src="{{ media.preview_image | image_url: width: 800 }}" 
+               alt="{{ media.alt | escape }}" 
+               class="model-preview">
+          <button class="view-3d-btn">
+            {% render 'icon', icon: 'rotate-3d' %}
+            <span>View in 3D</span>
+          </button>
+        </div>
+      {%- endif -%}
+  {%- endcase -%}
+{% endcomment %}<!-- Product Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | json }},
+  "image": [
+    {%- for media in product.media limit: 5 -%}
+      {%- if media.media_type == 'image' -%}
+        {{ media | image_url: width: 1000 | json }}
+        {%- unless forloop.last -%},{%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  ],
+  "brand": {
+    "@type": "Brand",
+    "name": {{ product.vendor | json }}
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": {{ request.origin | append: product.url | json }},
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "price": {{ current_variant.price | divided_by: 100.0 | json }},
+    "availability": "{% if current_variant.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+    "seller": {
+      "@type": "Organization",
+      "name": {{ shop.name | json }}
+    }
+  },
+  "sku": {{ current_variant.sku | json }},
+  "gtin": {{ current_variant.barcode | json }}
+}
+</script>
+
+<!-- Product Page Styles -->
+<style>
+  .product-page {
+    padding: 2rem 0;
+  }
+
+  .product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  /* Product Media */
+  .product-media {
+    position: sticky;
+    top: 2rem;
+  }
+
+  .product-gallery {
+    position: relative;
+  }
+
+  .product-media-main {
+    position: relative;
+    margin-bottom: 1rem;
+    border-radius: var(--border-radius-large);
+    overflow: hidden;
+    background: #f8f9fa;
+    aspect-ratio: 1;
+  }
+
+  .product-media-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--color-text-light);
+  }
+
+  .product-thumbnails {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .product-thumbnails::-webkit-scrollbar {
+    display: none;
+  }
+
+  .thumbnail {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border: 2px solid transparent;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    background: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .thumbnail--active {
+    border-color: var(--color-accent);
+  }
+
+  .thumbnail-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.7);
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .media-navigation {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .media-nav {
+    pointer-events: auto;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.9);
+    color: var(--color-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    opacity: 0;
+  }
+
+  .product-media:hover .media-nav {
+    opacity: 1;
+  }
+
+  .media-nav:hover {
+    background: var(--color-accent);
+    color: white;
+  }
+
+  /* Media Features */
+  .product-media-features {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .media-feature-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;<!-- ================================================== -->
+<!-- LuxeCommerce Advanced Product Page Template -->
+<!-- 3D Viewer, Reviews, AI Recommendations & Premium Features -->
+<!-- ================================================== -->
+
+<!-- Product Page Wrapper -->
+<div class="product-page" data-product-id="{{ product.id }}" data-product-handle="{{ product.handle }}">
+  
+  <!-- Breadcrumb Navigation -->
+  <div class="container">
+    {% render 'breadcrumb' %}
+  </div>
+
+  <!-- Main Product Section -->
+  <section class="product-main">
+    <div class="container">
+      <div class="product-layout">
+        
+        <!-- Product Media -->
+        <div class="product-media" data-product-media>
+          
+          <!-- Media Gallery -->
+          <div class="product-gallery">
+            
+            <!-- Main Media Display -->
+            <div class="product-media-main" data-media-main>
+              {%- if featured_media -%}
+                {% render 'product-media', 
+                   media: featured_media, 
+                   enable_zoom: enable_zoom,
+                   enable_3d: enable_3d,
+                   enable_video: enable_video,
+                   product: product %}
+              {%- else -%}
+                <div class="product-media-placeholder">
+                  {% render 'icon', icon: 'image', size: 'xlarge' %}
+                  <p>No image available</p>
+                </div>
+              {%- endif -%}
+            </div>
+
+            <!-- Media Thumbnails -->
+            {%- if product.media.size > 1 -%}
+              <div class="product-thumbnails" data-thumbnails>
+                <div class="thumbnails-container">
+                  {%- for media in product.media limit: 12 -%}
+                    <button class="thumbnail{% if media.id == featured_media.id %} thumbnail--active{% endif %}" 
+                            data-thumbnail="{{ media.id }}"
+                            data-media-type="{{ media.media_type }}"
+                            aria-label="View {{ media.alt | escape }}">
+                      {%- case media.media_type -%}
+                        {%- when 'image' -%}
+                          <img src="{{ media | image_url: width: 100 }}" 
+                               alt="{{ media.alt | escape }}" 
+                               loading="lazy">
+                        {%- when 'video' -%}
+                          <img src="{{ media.preview_image | image_url: width: 100 }}" 
+                               alt="{{ media.alt | escape }}" 
+                               loading="lazy">
+                          <div class="thumbnail-overlay">
+                            {% render 'icon', icon: 'play', size: 'small' %}
+                          </div>
+                        {%- when 'model' -%}
+                          <img src="{{ media.preview_image | image_url: width: 100 }}" 
+                               alt="{{ media.alt | escape }}" 
+                               loading="lazy">
+                          <div class="thumbnail-overlay">
+                            {% render 'icon', icon: 'rotate-3d', size: 'small' %}
+                          </div>
+                      {%- endcase -%}
+                    </button>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endif -%}
+
+            <!-- Media Navigation -->
+            <div class="media-navigation">
+              <button class="media-nav media-nav--prev" data-media-prev aria-label="Previous image">
+                {% render 'icon', icon: 'chevron-left' %}
+              </button>
+              <button class="media-nav media-nav--next" data-media-next aria-label="Next image">
+                {% render 'icon', icon: 'chevron-right' %}
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Media Features -->
+          <div class="product-media-features">
+            
+            <!-- 3D Viewer Toggle -->
+            {%- if enable_3d and product.media contains 'model' -%}
+              <button class="media-feature-btn media-feature-btn--3d" data-3d-toggle>
+                {% render 'icon', icon: 'rotate-3d' %}
+                <span>View in 3D</span>
+              </button>
+            {%- endif -%}
+
+            <!-- AR Viewer -->
+            {%- if product.media contains 'model' -%}
+              <button class="media-feature-btn media-feature-btn--ar" data-ar-viewer>
+                {% render 'icon', icon: 'camera' %}
+                <span>View in your space</span>
+              </button>
+            {%- endif -%}
+
+            <!-- Share Product -->
+            <div class="product-share">
+              <button class="media-feature-btn media-feature-btn--share" data-share-toggle>
+                {% render 'icon', icon: 'share-2' %}
+                <span>Share</span>
+              </button>
+              
+              <div class="share-dropdown" data-share-dropdown>
+                <div class="share-options">
+                  <a href="#" class="share-option" data-share="facebook" aria-label="Share on Facebook">
+                    {% render 'icon', icon: 'facebook' %}
+                  </a>
+                  <a href="#" class="share-option" data-share="twitter" aria-label="Share on Twitter">
+                    {% render 'icon', icon: 'twitter' %}
+                  </a>
+                  <a href="#" class="share-option" data-share="pinterest" aria-label="Share on Pinterest">
+                    {% render 'icon', icon: 'pinterest' %}
+                  </a>
+                  <button class="share-option" data-share="copy" aria-label="Copy link">
+                    {% render 'icon', icon: 'copy' %}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Information -->
+        <div class="product-info">
+          
+          <!-- Product Header -->
+          <div class="product-header">
+            
+            <!-- Vendor -->
+            {%- if product.vendor != blank -%}
+              <div class="product-vendor">
+                <a href="{{ collections.all.url }}?q={{ product.vendor | url_encode }}" class="vendor-link">
+                  {{ product.vendor }}
+                </a>
+              </div>
+            {%- endif -%}
+
+            <!-- Title -->
+            <h1 class="product-title">{{ product.title }}</h1>
+
+            <!-- Reviews Summary -->
+            {%- if enable_reviews -%}
+              <div class="product-reviews-summary" data-reviews-summary data-product-id="{{ product.id }}">
+                <div class="reviews-stars" data-reviews-stars>
+                  {%- for i in (1..5) -%}
+                    <span class="star">{% render 'icon', icon: 'star' %}</span>
+                  {%- endfor -%}
+                </div>
+                <span class="reviews-count" data-reviews-count>
+                  ({{ product.metafields.reviews.rating_count | default: 0 }} reviews)
+                </span>
+                <a href="#reviews" class="reviews-link">Read Reviews</a>
+              </div>
+            {%- endif -%}
+
+            <!-- Price -->
+            <div class="product-price" data-price-container>
+              <div class="price-wrapper{% if current_variant.compare_at_price > current_variant.price %} price-wrapper--on-sale{% endif %}">
+                <span class="price price--current" data-current-price>
+                  {{ current_variant.price | money }}
+                </span>
+                
+                {%- if current_variant.compare_at_price > current_variant.price -%}
+                  <span class="price price--compare" data-compare-price>
+                    {{ current_variant.compare_at_price | money }}
+                  </span>
+                  <span class="price-badge price-badge--sale">
+                    Save {{ current_variant.compare_at_price | minus: current_variant.price | money }}
+                  </span>
+                {%- endif -%}
+              </div>
+
+              <!-- Unit Price -->
+              {%- if current_variant.unit_price_measurement -%}
+                <div class="unit-price" data-unit-price>
+                  <span class="unit-price__price">{{ current_variant.unit_price | money }}</span>
+                  <span class="unit-price__separator">/</span>
+                  <span class="unit-price__unit">
+                    {%- if current_variant.unit_price_measurement.reference_value != 1 -%}
+                      {{ current_variant.unit_price_measurement.reference_value }}
+                    {%- endif -%}
+                    {{ current_variant.unit_price_measurement.reference_unit }}
+                  </span>
+                </div>
+              {%- endif -%}
+            </div>
+
+            <!-- Smart Inventory -->
+            {%- if settings.enable_smart_inventory and current_variant.inventory_management == 'shopify' -%}
+              <div class="product-inventory" 
+                   data-smart-inventory 
+                   data-variant-id="{{ current_variant.id }}"
+                   data-product-id="{{ product.id }}">
+                <!-- Smart inventory will be populated by JavaScript -->
+              </div>
+            {%- endif -%}
+
+            <!-- Product Badges -->
+            <div class="product-badges">
+              {%- unless product.available -%}
+                <span class="product-badge product-badge--sold-out">
+                  {{ 'products.product.sold_out' | t }}
+                </span>
+              {%- endunless -%}
+
+              {%- if current_variant.compare_at_price > current_variant.price -%}
+                <span class="product-badge product-badge--sale">
+                  {{ 'products.product.on_sale' | t }}
+                </span>
+              {%- endif -%}
+
+              {%- assign days_since_published = 'now' | date: '%s' | minus: product.published_at | date: '%s' | divided_by: 86400 -%}
+              {%- if days_since_published <= 7 -%}
+                <span class="product-badge product-badge--new">
+                  {{ 'products.product.new' | t }}
+                </span>
+              {%- endif -%}
+
+              {%- for tag in product.tags -%}
+                {%- if tag contains 'badge:' -%}
+                  <span class="product-badge product-badge--custom">
+                    {{ tag | remove: 'badge:' }}
+                  </span>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+
+          <!-- Product Form -->
+          <form action="{{ routes.cart_add_url }}" 
+                method="post" 
+                enctype="multipart/form-data" 
+                id="{{ product_form_id }}"
+                class="product-form" 
+                data-product-form
+                data-product-id="{{ product.id }}">
+            
+            <!-- Variant Selection -->
+            {%- unless product.has_only_default_variant -%}
+              <div class="product-variants">
+                {%- for option in product.options_with_values -%}
+                  <div class="product-option" data-option-position="{{ forloop.index }}">
+                    <label class="option-label" for="Option-{{ product.id }}-{{ forloop.index }}">
+                      {{ option.name }}:
+                      <span class="option-value" data-option-value>
+                        {{ option.selected_value | default: option.values.first }}
+                      </span>
+                    </label>
+                    
+                    {%- if option.name == 'Color' or option.name == 'Colour' -%}
+                      <!-- Color Swatches -->
+                      <div class="option-swatches" data-option-swatches>
+                        {%- for value in option.values -%}
+                          <input type="radio" 
+                                 id="Option-{{ product.id }}-{{ forloop.parent.index }}-{{ forloop.index }}" 
+                                 name="options[{{ option.name }}]" 
+                                 value="{{ value | escape }}"
+                                 class="option-input option-input--swatch"
+                                 {% if option.selected_value == value %}checked{% elsif forloop.first and option.selected_value == blank %}checked{% endif %}>
+                          <label for="Option-{{ product.id }}-{{ forloop.parent.index }}-{{ forloop.index }}" 
+                                 class="option-swatch"
+                                 style="background-color: {{ value | handle | remove: '-' }};"
+                                 title="{{ value }}">
+                            <span class="visually-hidden">{{ value }}</span>
+                          </label>
+                        {%- endfor -%}
+                      </div>
+                    {%- elsif option.name == 'Size' -%}
+                      <!-- Size Options -->
+                      <div class="option-buttons" data-option-buttons>
+                        {%- for value in option.values -%}
+                          <input type="radio" 
+                                 id="Option-{{ product.id }}-{{ forloop.parent.index }}-{{ forloop.index }}" 
+                                 name="options[{{ option.name }}]" 
+                                 value="{{ value | escape }}"
+                                 class="option-input option-input--button"
+                                 {% if option.selected_value == value %}checked{% elsif forloop.first and option.selected_value == blank %}checked{% endif %}>
+                          <label for="Option-{{ product.id }}-{{ forloop.parent.index }}-{{ forloop.index }}" 
+                                 class="option-button">
+                            {{ value }}
+                          </label>
+                        {%- endfor -%}
+                      </div>
+                    {%- else -%}
+                      <!-- Dropdown -->
+                      <select id="Option-{{ product.id }}-{{ forloop.index }}" 
+                              name="options[{{ option.name }}]" 
+                              class="option-select">
+                        {%- for value in option.values -%}
+                          <option value="{{ value | escape }}" 
+                                  {% if option.selected_value == value %}selected{% endif %}>
+                            {{ value }}
+                          </option>
+                        {%- endfor -%}
+                      </select>
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+            {%- endunless -%}
+
+            <!-- Hidden Variant Input -->
+            <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+
+            <!-- Quantity Selector -->
+            <div class="product-quantity">
+              <label class="quantity-label" for="Quantity-{{ product.id }}">
+                {{ 'products.product.quantity' | t }}:
+              </label>
+              <div class="quantity-selector">
+                <button type="button" class="quantity-btn quantity-btn--minus" data-quantity-minus>
+                  {% render 'icon', icon: 'minus' %}
+                </button>
+                <input type="number" 
+                       id="Quantity-{{ product.id }}" 
+                       name="quantity" 
+                       value="1" 
+                       min="1" 
+                       class="quantity-input" 
+                       data-quantity-input>
+                <button type="button" class="quantity-btn quantity-btn--plus" data-quantity-plus>
+                  {% render 'icon', icon: 'plus' %}
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic Checkout Buttons -->
+            <div class="product-form-buttons">
+              <button type="submit" 
+                      class="product-form__cart-submit button button--primary button--full-width"
+                      {% unless current_variant.available %}disabled{% endunless %}>
+                <span class="btn-text">
+                  {%- if current_variant.available -%}
+                    {{ 'products.product.add_to_cart' | t }}
+                  {%- else -%}
+                    {{ 'products.product.sold_out' | t }}
+                  {%- endif -%}
+                </span>
+                <span class="btn-loading" style="display: none;">
+                  <span class="loading-spinner"></span>
+                  {{ 'products.product.adding' | t }}
+                </span>
+              </button>
+
+              <!-- Buy Now Button -->
+              {%- if settings.enable_dynamic_checkout -%}
+                <div class="product-form__buttons-buy-now">
+                  {{ form | payment_button }}
+                </div>
+              {%- endif -%}
+            </div>
+          </form>
+
+          <!-- Product Actions -->
+          <div class="product-actions">
+            
+            <!-- Wishlist -->
+            {%- if settings.enable_wishlist -%}
+              <button class="product-action product-action--wishlist" 
+                      data-wishlist-toggle="{{ product.id }}"
+                      aria-label="{{ 'wishlist.add_to_wishlist' | t }}">
+                <span class="wishlist-icon wishlist-icon--empty">
+                  {% render 'icon', icon: 'heart' %}
+                </span>
+                <span class="wishlist-icon wishlist-icon--filled">
+                  {% render 'icon', icon: 'heart-filled' %}
+                </span>
+                <span class="action-text">{{ 'wishlist.add_to_wishlist' | t }}</span>
+              </button>
+            {%- endif -%}
+
+            <!-- Compare -->
+            {%- if settings.enable_compare -%}
+              <button class="product-action product-action--compare" 
+                      data-compare-product="{{ product.id }}"
+                      aria-label="{{ 'products.product.compare' | t }}">
+                {% render 'icon', icon: 'git-compare' %}
+                <span class="action-text">{{ 'products.product.compare' | t }}</span>
+              </button>
+            {%- endif -%}
+
+            <!-- Ask Question -->
+            <button class="product-action product-action--question" data-product-question>
+              {% render 'icon', icon: 'message-circle' %}
+              <span class="action-text">Ask a Question</span>
+            </button>
+          </div>
+
+          <!-- Product Features -->
+          <div class="product-features">
+            <div class="feature-item">
+              {% render 'icon', icon: 'truck', class: 'feature-icon' %}
+              <span>Free shipping on orders over $100</span>
+            </div>
+            <div class="feature-item">
+              {% render 'icon', icon: 'rotate-3d', class: 'feature-icon' %}
+              <span>30-day easy returns</span>
+            </div>
+            <div class="feature-item">
+              {% render 'icon', icon: 'shield-check', class: 'feature-icon' %}
+              <span>Secure checkout</span>
+            </div>
+          </div>
+
+          <!-- Product Information Tabs -->
+          <div class="product-tabs">
+            <div class="tabs-nav">
+              <button class="tab-btn tab-btn--active" data-tab="description">
+                Description
+              </button>
+              <button class="tab-btn" data-tab="specifications">
+                Specifications
+              </button>
+              <button class="tab-btn" data-tab="shipping">
+                Shipping & Returns
+              </button>
+              {%- if enable_reviews -%}
+                <button class="tab-btn" data-tab="reviews">
+                  Reviews
+                  <span class="tab-count" data-reviews-tab-count></span>
+                </button>
+              {%- endif -%}
+            </div>
+
+            <div class="tabs-content">
+              <!-- Description Tab -->
+              <div class="tab-content tab-content--active" data-tab-content="description">
+                {%- if product.description != blank -%}
+                  <div class="product-description">
+                    {{ product.description }}
+                  </div>
+                {%- else -%}
+                  <p>No description available for this product.</p>
+                {%- endif -%}
+
+                <!-- Product Tags -->
+                {%- if product.tags.size > 0 -%}
+                  <div class="product-tags">
+                    <h4>Tags:</h4>
+                    <div class="tags-list">
+                      {%- for tag in product.tags -%}
+                        {%- unless tag contains 'badge:' -%}
+                          <span class="product-tag">{{ tag }}</span>
+                        {%- endunless -%}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <!-- Specifications Tab -->
+              <div class="tab-content" data-tab-content="specifications">
+                <div class="product-specs">
+                  {%- if product.metafields.specifications -%}
+                    {%- for field in product.metafields.specifications -%}
+                      <div class="spec-row">
+                        <span class="spec-label">{{ field.key | replace: '_', ' ' | capitalize }}:</span>
+                        <span class="spec-value">{{ field.value }}</span>
+                      </div>
+                    {%- endfor -%}
+                  {%- else -%}
+                    <div class="spec-row">
+                      <span class="spec-label">SKU:</span>
+                      <span class="spec-value">{{ current_variant.sku | default: 'N/A' }}</span>
+                    </div>
+                    <div class="spec-row">
+                      <span class="spec-label">Barcode:</span>
+                      <span class="spec-value">{{ current_variant.barcode | default: 'N/A' }}</span>
+                    </div>
+                    <div class="spec-row">
+                      <span class="spec-label">Weight:</span>
+                      <span class="spec-value">
+                        {%- if current_variant.weight > 0 -%}
+                          {{ current_variant.weight | weight_with_unit }}
+                        {%- else -%}
+                          N/A
+                        {%- endif -%}
+                      </span>
+                    </div>
+                  {%- endif -%}
+                </div>
+              </div>
+
+              <!-- Shipping Tab -->
+              <div class="tab-content" data-tab-content="shipping">
+                <div class="shipping-info">
+                  <h4>Shipping Information</h4>
+                  <ul>
+                    <li>Free standard shipping on orders over $100</li>
+                    <li>Express shipping available for $15</li>
+                    <li>Ships within 1-2 business days</li>
+                    <li>Delivery time: 3-7 business days</li>
+                  </ul>
+
+                  <h4>Return Policy</h4>
+                  <ul>
+                    <li>30-day return window</li>
+                    <li>Items must be in original condition</li>
+                    <li>Free return shipping on defective items</li>
+                    <li>Refund processed within 5-7 business days</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Reviews Tab -->
+              {%- if enable_reviews -%}
+                <div class="tab-content" data-tab-content="reviews">
+                  <div id="reviews" class="product-reviews" data-product-reviews data-product-id="{{ product.id }}">
+                    <!-- Reviews will be loaded by JavaScript -->
+                    <div class="reviews-loading">
+                      <div class="loading-spinner"></div>
+                      <p>Loading reviews...</p>
+                    </div>
+                  </div>
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Products -->
+  {%- if enable_recommendations -%}
+    <section class="section related-products-section">
+      <div class="container">
+        <div class="ai-recommendations" 
+             data-ai-recommendations="similar" 
+             data-product-handle="{{ product.handle }}"
+             data-limit="6">
+          <!-- AI recommendations will be populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  <!-- Recently Viewed Products -->
+  <div class="recently-viewed-container" data-recently-viewed style="display: none;">
+    <!-- Recently viewed products will be populated by JavaScript -->
+  </div>
+</div>
+
+<!-- Sticky Add to Cart (Mobile) -->
+<div class="sticky-cart" data-sticky-cart>
+  <div class="sticky-cart-content">
+    <div class="sticky-cart-info">
+      <img src="{{ featured_media | image_url: width: 60 }}" 
+           alt="{{ product.title }}" 
+           class="sticky-cart-image">
+      <div class="sticky-cart-details">
+        <h4 class="sticky-cart-title">{{ product.title | truncate: 30 }}</h4>
+        <span class="sticky-cart-price" data-sticky-price>
+          {{ current_variant.price | money }}
+        </span>
+      </div>
+    </div>
+    <button class="sticky-cart-btn button button--primary" data-sticky-add-to-cart>
+      Add to Cart
+    </button>
+  </div>
+</div>

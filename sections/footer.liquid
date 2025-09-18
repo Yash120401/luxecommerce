@@ -1,0 +1,1652 @@
+<!-- ================================================== -->
+<!-- LuxeCommerce Premium Footer Section -->
+<!-- Advanced Navigation, Newsletter, Social & Legal Links -->
+<!-- ================================================== -->
+
+{%- liquid
+  assign footer_style = section.settings.footer_style
+  assign show_newsletter = section.settings.show_newsletter
+  assign show_social = section.settings.show_social_links
+  assign show_payment_icons = section.settings.show_payment_icons
+  assign show_language_selector = section.settings.show_language_selector
+  assign show_currency_selector = section.settings.show_currency_selector
+  assign enable_back_to_top = section.settings.enable_back_to_top
+-%}
+
+<footer
+  class="footer footer--{{ footer_style }}"
+  data-section-type="footer"
+  data-section-id="{{ section.id }}"
+>
+  <!-- Newsletter Section -->
+  {%- if show_newsletter -%}
+    <div class="footer-newsletter">
+      <div class="container">
+        <div class="newsletter-wrapper">
+          <div class="newsletter-content">
+            <div class="newsletter-text">
+              <h3 class="newsletter-title animate-on-scroll" data-animation="fadeInUp">
+                {{ section.settings.newsletter_heading | default: 'Stay in the loop' }}
+              </h3>
+              <p class="newsletter-description animate-on-scroll" data-animation="fadeInUp" data-delay="100">
+                {{
+                  section.settings.newsletter_text
+                  | default: 'Subscribe to get special offers, free giveaways, and exclusive deals.'
+                }}
+              </p>
+            </div>
+
+            <form
+              class="newsletter-form animate-on-scroll"
+              data-animation="fadeInUp"
+              data-delay="200"
+              action="/contact"
+              method="post"
+              accept-charset="UTF-8"
+              data-newsletter-form
+            >
+              <input type="hidden" name="form_type" value="customer">
+              <input type="hidden" name="contact[tags]" value="newsletter">
+
+              <div class="newsletter-input-wrapper">
+                <input
+                  type="email"
+                  name="contact[email]"
+                  class="newsletter-input"
+                  placeholder="{{ section.settings.newsletter_placeholder | default: 'Enter your email' }}"
+                  required
+                  autocomplete="email"
+                >
+                <button type="submit" class="newsletter-submit">
+                  <span class="submit-text">{{ section.settings.newsletter_button_text | default: 'Subscribe' }}</span>
+                  <span class="submit-loading" style="display: none;">
+                    <span class="loading-spinner"></span>
+                  </span>
+                  {% render 'icon', icon: 'arrow-right' %}
+                </button>
+              </div>
+
+              {%- if section.settings.newsletter_privacy_text != blank -%}
+                <div class="newsletter-privacy">
+                  <small>{{ section.settings.newsletter_privacy_text }}</small>
+                </div>
+              {%- endif -%}
+            </form>
+          </div>
+
+          {%- if section.settings.newsletter_image != blank -%}
+            <div class="newsletter-image animate-on-scroll" data-animation="fadeInRight" data-delay="300">
+              <img
+                src="{{ section.settings.newsletter_image | image_url: width: 400 }}"
+                alt="{{ section.settings.newsletter_image.alt | escape }}"
+                loading="lazy"
+              >
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <!-- Main Footer Content -->
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-content">
+        <!-- Footer Logo & Info -->
+        <div class="footer-info animate-on-scroll" data-animation="fadeInUp">
+          <!-- Logo -->
+          <div class="footer-logo">
+            <a href="{{ routes.root_url }}" class="footer-logo-link">
+              {%- if section.settings.footer_logo != blank -%}
+                <img
+                  src="{{ section.settings.footer_logo | image_url: width: 200 }}"
+                  alt="{{ shop.name }}"
+                  class="footer-logo-image"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <span class="footer-logo-text">{{ shop.name }}</span>
+              {%- endif -%}
+            </a>
+          </div>
+
+          <!-- Description -->
+          {%- if section.settings.footer_description != blank -%}
+            <div class="footer-description">
+              {{ section.settings.footer_description }}
+            </div>
+          {%- endif -%}
+
+          <!-- Contact Info -->
+          <div class="footer-contact">
+            {%- if section.settings.footer_phone != blank -%}
+              <div class="contact-item">
+                {% render 'icon', icon: 'phone', size: 'small' %}
+                <a href="tel:{{ section.settings.footer_phone | remove: ' ' | remove: '-' }}">
+                  {{ section.settings.footer_phone }}
+                </a>
+              </div>
+            {%- endif -%}
+
+            {%- if section.settings.footer_email != blank -%}
+              <div class="contact-item">
+                {% render 'icon', icon: 'mail', size: 'small' %}
+                <a href="mailto:{{ section.settings.footer_email }}">
+                  {{ section.settings.footer_email }}
+                </a>
+              </div>
+            {%- endif -%}
+
+            {%- if section.settings.footer_address != blank -%}
+              <div class="contact-item">
+                {% render 'icon', icon: 'map-pin', size: 'small' %}
+                <span>{{ section.settings.footer_address }}</span>
+              </div>
+            {%- endif -%}
+          </div>
+
+          <!-- Social Links -->
+          {%- if show_social -%}
+            <div class="footer-social">
+              <h4 class="social-title">{{ section.settings.social_heading | default: 'Follow us' }}</h4>
+              <div class="social-links">
+                {%- if section.settings.social_facebook_link != blank -%}
+                  <a
+                    href="{{ section.settings.social_facebook_link }}"
+                    class="social-link social-link--facebook"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Follow us on Facebook"
+                  >
+                    {% render 'icon', icon: 'facebook' %}
+                  </a>
+                {%- endif -%}
+
+                {%- if section.settings.social_instagram_link != blank -%}
+                  <a
+                    href="{{ section.settings.social_instagram_link }}"
+                    class="social-link social-link--instagram"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Follow us on Instagram"
+                  >
+                    {% render 'icon', icon: 'instagram' %}
+                  </a>
+                {%- endif -%}
+
+                {%- if section.settings.social_twitter_link != blank -%}
+                  <a
+                    href="{{ section.settings.social_twitter_link }}"
+                    class="social-link social-link--twitter"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Follow us on Twitter"
+                  >
+                    {% render 'icon', icon: 'twitter' %}
+                  </a>
+                {%- endif -%}
+
+                {%- if section.settings.social_youtube_link != blank -%}
+                  <a
+                    href="{{ section.settings.social_youtube_link }}"
+                    class="social-link social-link--youtube"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Follow us on YouTube"
+                  >
+                    {% render 'icon', icon: 'youtube' %}
+                  </a>
+                {%- endif -%}
+
+                {%- if section.settings.social_tiktok_link != blank -%}
+                  <a
+                    href="{{ section.settings.social_tiktok_link }}"
+                    class="social-link social-link--tiktok"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Follow us on TikTok"
+                  >
+                    {% render 'icon', icon: 'tiktok' %}
+                  </a>
+                {%- endif -%}
+
+                {%- if section.settings.social_linkedin_link != blank -%}
+                  <a
+                    href="{{ section.settings.social_linkedin_link }}"
+                    class="social-link social-link--linkedin"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Follow us on LinkedIn"
+                  >
+                    {% render 'icon', icon: 'linkedin' %}
+                  </a>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <!-- Footer Navigation -->
+        <div class="footer-navigation">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'link_list' -%}
+                <div
+                  class="footer-menu animate-on-scroll"
+                  data-animation="fadeInUp"
+                  data-delay="{{ forloop.index | times: 100 }}"
+                  {{ block.shopify_attributes }}
+                >
+                  {%- if block.settings.heading != blank -%}
+                    <h4 class="footer-menu-title">{{ block.settings.heading }}</h4>
+                  {%- endif -%}
+
+                  {%- if linklists[block.settings.menu].links != blank -%}
+                    <ul class="footer-menu-list">
+                      {%- for link in linklists[block.settings.menu].links -%}
+                        <li class="footer-menu-item">
+                          <a
+                            href="{{ link.url }}"
+                            class="footer-menu-link{% if link.current %} footer-menu-link--active{% endif %}"
+                          >
+                            {{ link.title }}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                </div>
+
+              {%- when 'text' -%}
+                <div
+                  class="footer-text animate-on-scroll"
+                  data-animation="fadeInUp"
+                  data-delay="{{ forloop.index | times: 100 }}"
+                  {{ block.shopify_attributes }}
+                >
+                  {%- if block.settings.heading != blank -%}
+                    <h4 class="footer-text-title">{{ block.settings.heading }}</h4>
+                  {%- endif -%}
+
+                  {%- if block.settings.content != blank -%}
+                    <div class="footer-text-content">
+                      {{ block.settings.content }}
+                    </div>
+                  {%- endif -%}
+                </div>
+
+              {%- when 'newsletter' -%}
+                <div
+                  class="footer-newsletter-block animate-on-scroll"
+                  data-animation="fadeInUp"
+                  data-delay="{{ forloop.index | times: 100 }}"
+                  {{ block.shopify_attributes }}
+                >
+                  {%- if block.settings.heading != blank -%}
+                    <h4 class="footer-newsletter-title">{{ block.settings.heading }}</h4>
+                  {%- endif -%}
+
+                  {%- if block.settings.text != blank -%}
+                    <p class="footer-newsletter-text">{{ block.settings.text }}</p>
+                  {%- endif -%}
+
+                  <form
+                    class="footer-newsletter-form"
+                    action="/contact"
+                    method="post"
+                    accept-charset="UTF-8"
+                    data-newsletter-form
+                  >
+                    <input type="hidden" name="form_type" value="customer">
+                    <input type="hidden" name="contact[tags]" value="newsletter">
+
+                    <div class="newsletter-input-group">
+                      <input
+                        type="email"
+                        name="contact[email]"
+                        class="newsletter-email-input"
+                        placeholder="{{ block.settings.placeholder | default: 'Your email' }}"
+                        required
+                      >
+                      <button type="submit" class="newsletter-email-submit">
+                        {% render 'icon', icon: 'arrow-right' %}
+                      </button>
+                    </div>
+                  </form>
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="footer-bottom-content">
+        <!-- Left Side - Copyright & Legal -->
+        <div class="footer-legal">
+          <div class="footer-copyright">
+            <p>
+              &copy; {{ 'now' | date: '%Y' }}
+              {{ shop.name }}. {{ section.settings.copyright_text | default: 'All rights reserved.' }}
+            </p>
+          </div>
+
+          {%- if section.settings.show_legal_links -%}
+            <div class="footer-legal-links">
+              {%- if section.settings.privacy_policy_url != blank -%}
+                <a href="{{ section.settings.privacy_policy_url }}" class="legal-link">
+                  {{ 'footer.privacy_policy' | t }}
+                </a>
+              {%- endif -%}
+
+              {%- if section.settings.terms_of_service_url != blank -%}
+                <a href="{{ section.settings.terms_of_service_url }}" class="legal-link">
+                  {{ 'footer.terms_of_service' | t }}
+                </a>
+              {%- endif -%}
+
+              {%- if section.settings.refund_policy_url != blank -%}
+                <a href="{{ section.settings.refund_policy_url }}" class="legal-link">
+                  {{ 'footer.refund_policy' | t }}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <!-- Center - Localization -->
+        <div class="footer-localization">
+          {%- if show_language_selector -%}
+            <div class="footer-language-selector">
+              {% render 'language-selector',
+                show_country_flag: true,
+                show_country_name: false,
+                show_country_code: false
+              %}
+            </div>
+          {%- endif -%}
+
+          {%- if show_currency_selector -%}
+            <div class="footer-currency-selector">
+              {% render 'currency-selector', show_currency_code: true, show_currency_name: false %}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <!-- Right Side - Payment Icons & Trust Badges -->
+        <div class="footer-trust">
+          {%- if show_payment_icons -%}
+            <div class="footer-payment-icons">
+              <h5 class="payment-title">{{ section.settings.payment_heading | default: 'We accept' }}</h5>
+              <div class="payment-icons">
+                {%- for type in shop.enabled_payment_types -%}
+                  {{ type | payment_type_svg_tag: class: 'payment-icon' }}
+                {%- endfor -%}
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.show_trust_badges -%}
+            <div class="footer-trust-badges">
+              {%- for i in (1..3) -%}
+                {%- assign badge_image = 'trust_badge_' | append: i | prepend: 'section.settings.' -%}
+                {%- assign badge_link = 'trust_badge_link_' | append: i | prepend: 'section.settings.' -%}
+                {%- if section.settings[badge_image] != blank -%}
+                  <div class="trust-badge">
+                    {%- if section.settings[badge_link] != blank -%}
+                      <a href="{{ section.settings[badge_link] }}" target="_blank" rel="noopener">
+                    {%- endif -%}
+                    <img
+                      src="{{ section.settings[badge_image] | image_url: width: 80 }}"
+                      alt="Trust badge"
+                      loading="lazy"
+                    >
+                    {%- if section.settings[badge_link] != blank -%}
+                      </a>
+                    {%- endif -%}
+                  </div>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  {%- if enable_back_to_top -%}
+    <button
+      class="back-to-top"
+      id="back-to-top-footer"
+      aria-label="{{ 'general.accessibility.scroll_to_top' | t }}"
+    >
+      {% render 'icon', icon: 'chevron-up' %}
+    </button>
+  {%- endif -%}
+</footer>
+
+<!-- Footer JavaScript -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    new FooterComponent();
+  });
+
+  class FooterComponent {
+    constructor() {
+      this.newsletterForms = document.querySelectorAll('[data-newsletter-form]');
+      this.backToTopBtn = document.getElementById('back-to-top-footer');
+
+      this.init();
+    }
+
+    init() {
+      this.initNewsletter();
+      this.initBackToTop();
+      this.initAnimations();
+    }
+
+    initNewsletter() {
+      this.newsletterForms.forEach((form) => {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          await this.handleNewsletterSubmit(form);
+        });
+      });
+    }
+
+    async handleNewsletterSubmit(form) {
+      const emailInput = form.querySelector('input[type="email"]');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const submitText = submitBtn.querySelector('.submit-text');
+      const submitLoading = submitBtn.querySelector('.submit-loading');
+
+      const email = emailInput.value.trim();
+
+      if (!this.validateEmail(email)) {
+        this.showNotification('Please enter a valid email address', 'error');
+        return;
+      }
+
+      // Show loading state
+      submitBtn.disabled = true;
+      if (submitText) submitText.style.display = 'none';
+      if (submitLoading) submitLoading.style.display = 'inline-flex';
+
+      try {
+        const formData = new FormData(form);
+
+        const response = await fetch('/contact', {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+          },
+        });
+
+        if (response.ok) {
+          this.showNotification('Thanks for subscribing!', 'success');
+          emailInput.value = '';
+
+          // Track successful subscription
+          this.trackNewsletterSubscription(email);
+        } else {
+          throw new Error('Subscription failed');
+        }
+      } catch (error) {
+        console.error('Newsletter subscription error:', error);
+        this.showNotification('Subscription failed. Please try again.', 'error');
+      } finally {
+        // Reset button state
+        submitBtn.disabled = false;
+        if (submitText) submitText.style.display = 'inline';
+        if (submitLoading) submitLoading.style.display = 'none';
+      }
+    }
+
+    validateEmail(email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    }
+
+    trackNewsletterSubscription(email) {
+      // Analytics tracking
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'newsletter_signup', {
+          event_category: 'engagement',
+          event_label: 'footer_newsletter',
+        });
+      }
+
+      // Custom tracking
+      if (window.premiumFeatures?.analytics) {
+        window.premiumFeatures.analytics.track('newsletter_subscription', {
+          location: 'footer',
+          email_hash: this.hashEmail(email),
+        });
+      }
+    }
+
+    hashEmail(email) {
+      // Simple hash function for privacy
+      let hash = 0;
+      for (let i = 0; i < email.length; i++) {
+        const char = email.charCodeAt(i);
+        hash = (hash << 5) - hash + char;
+        hash = hash & hash; // Convert to 32-bit integer
+      }
+      return hash.toString();
+    }
+
+    initBackToTop() {
+      if (!this.backToTopBtn) return;
+
+      // Show/hide based on scroll position
+      window.addEventListener('scroll', () => {
+        const shouldShow = window.pageYOffset > 500;
+        this.backToTopBtn.classList.toggle('visible', shouldShow);
+      });
+
+      // Smooth scroll to top
+      this.backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth',
+        });
+      });
+    }
+
+    initAnimations() {
+      // Intersection Observer for footer animations
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const delay = parseInt(entry.target.dataset.delay) || 0;
+              setTimeout(() => {
+                entry.target.classList.add('animate');
+              }, delay);
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.1,
+          rootMargin: '0px 0px -50px 0px',
+        }
+      );
+
+      document.querySelectorAll('.footer .animate-on-scroll').forEach((el) => {
+        observer.observe(el);
+      });
+    }
+
+    showNotification(message, type = 'info') {
+      // Create notification element
+      const notification = document.createElement('div');
+      notification.className = `footer-notification footer-notification--${type}`;
+      notification.innerHTML = `
+          <div class="notification-content">
+            <span class="notification-message">${message}</span>
+            <button class="notification-close" aria-label="Close notification">&times;</button>
+          </div>
+        `;
+
+      // Style notification
+      Object.assign(notification.style, {
+        position: 'fixed',
+        bottom: '2rem',
+        right: '2rem',
+        padding: '1rem 1.5rem',
+        background: this.getNotificationColor(type),
+        color: 'white',
+        borderRadius: 'var(--border-radius)',
+        boxShadow: 'var(--shadow-large)',
+        zIndex: '10000',
+        transform: 'translateY(100px)',
+        transition: 'transform 0.3s ease',
+        maxWidth: '300px',
+        fontSize: '0.9rem',
+      });
+
+      document.body.appendChild(notification);
+
+      // Close button functionality
+      notification.querySelector('.notification-close').addEventListener('click', () => {
+        this.hideNotification(notification);
+      });
+
+      // Show notification
+      requestAnimationFrame(() => {
+        notification.style.transform = 'translateY(0)';
+      });
+
+      // Auto hide after 5 seconds
+      setTimeout(() => {
+        this.hideNotification(notification);
+      }, 5000);
+    }
+
+    getNotificationColor(type) {
+      switch (type) {
+        case 'success':
+          return '#28a745';
+        case 'error':
+          return '#dc3545';
+        case 'warning':
+          return '#ffc107';
+        default:
+          return '#17a2b8';
+      }
+    }
+
+    hideNotification(notification) {
+      notification.style.transform = 'translateY(100px)';
+      setTimeout(() => {
+        if (notification.parentNode) {
+          notification.remove();
+        }
+      }, 300);
+    }
+  }
+</script>
+
+<!-- Footer Styles -->
+<style>
+  .footer {
+    background: var(--color-primary);
+    color: white;
+    margin-top: auto;
+  }
+
+  /* Newsletter Section */
+  .footer-newsletter {
+    background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-primary) 100%);
+    padding: 4rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-newsletter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.5" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23dots)"/></svg>');
+    pointer-events: none;
+  }
+
+  .newsletter-wrapper {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .newsletter-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .newsletter-description {
+    font-size: 1.125rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+  }
+
+  .newsletter-form {
+    max-width: 500px;
+  }
+
+  .newsletter-input-wrapper {
+    display: flex;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: var(--border-radius-large);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .newsletter-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 1rem;
+  }
+
+  .newsletter-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .newsletter-input:focus {
+    outline: none;
+  }
+
+  .newsletter-submit {
+    padding: 1rem 1.5rem;
+    border: none;
+    background: var(--color-accent);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.3s ease;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .newsletter-submit:hover {
+    background: var(--color-gold);
+  }
+
+  .newsletter-privacy {
+    margin-top: 1rem;
+    opacity: 0.8;
+    font-size: 0.875rem;
+  }
+
+  .newsletter-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius-large);
+  }
+
+  /* Main Footer */
+  .footer-main {
+    padding: 4rem 0;
+    background: var(--color-primary);
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+  }
+
+  /* Footer Info */
+  .footer-info {
+    max-width: 400px;
+  }
+
+  .footer-logo {
+    margin-bottom: 2rem;
+  }
+
+  .footer-logo-link {
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .footer-logo-image {
+    max-height: 60px;
+    width: auto;
+  }
+
+  .footer-logo-text {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+  }
+
+  .footer-description {
+    margin-bottom: 2rem;
+    opacity: 0.9;
+    line-height: 1.6;
+  }
+
+  .footer-contact {
+    margin-bottom: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .contact-item a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .contact-item a:hover {
+    color: var(--color-accent);
+  }
+
+  /* Social Links */
+  .footer-social {
+    margin-bottom: 2rem;
+  }
+
+  .social-title {
+    margin-bottom: 1rem;
+    font-size: 1.125rem;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .social-link {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  .social-link:hover {
+    background: var(--color-accent);
+    transform: translateY(-2px);
+  }
+
+  /* Footer Navigation */
+  .footer-navigation {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+
+  .footer-menu-title,
+  .footer-text-title,
+  .footer-newsletter-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .footer-menu-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: var(--color-accent);
+  }
+
+  .footer-menu-list {
+    list-style: none;
+  }
+
+  .footer-menu-item {
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-menu-link {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: inline-block;
+  }
+
+  .footer-menu-link:hover,
+  .footer-menu-link--active {
+    color: var(--color-accent);
+  }
+
+  /* Footer Text Block */
+  .footer-text-content {
+    opacity: 0.9;
+    line-height: 1.6;
+  }
+
+  .footer-text-content h1,
+  .footer-text-content h2,
+  .footer-text-content h3,
+  .footer-text-content h4 {
+    color: white;
+    margin-bottom: 1rem;
+  }
+
+  .footer-text-content p {
+    margin-bottom: 1rem;
+  }
+
+  .footer-text-content a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .footer-text-content a:hover {
+    text-decoration: underline;
+  }
+
+  /* Footer Newsletter Block */
+  .footer-newsletter-block {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: var(--border-radius-large);
+    backdrop-filter: blur(10px);
+  }
+
+  .footer-newsletter-text {
+    opacity: 0.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .newsletter-input-group {
+    display: flex;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+  }
+
+  .newsletter-email-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 0.875rem;
+  }
+
+  .newsletter-email-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .newsletter-email-input:focus {
+    outline: none;
+  }
+
+  .newsletter-email-submit {
+    padding: 0.75rem;
+    border: none;
+    background: var(--color-accent);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .newsletter-email-submit:hover {
+    background: var(--color-gold);
+  }
+
+  /* Footer Bottom */
+  .footer-bottom {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 2rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .footer-bottom-content {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  /* Footer Legal */
+  .footer-legal {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer-copyright {
+    opacity: 0.8;
+    font-size: 0.875rem;
+  }
+
+  .footer-legal-links {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .legal-link {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color 0.3s ease;
+  }
+
+  .legal-link:hover {
+    color: var(--color-accent);
+  }
+
+  /* Footer Localization */
+  .footer-localization {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  /* Footer Trust */
+  .footer-trust {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.5rem;
+  }
+
+  .footer-payment-icons {
+    text-align: right;
+  }
+
+  .payment-title {
+    font-size: 0.875rem;
+    margin-bottom: 0.75rem;
+    opacity: 0.8;
+  }
+
+  .payment-icons {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .payment-icon {
+    height: 24px;
+    width: auto;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+  }
+
+  .payment-icon:hover {
+    opacity: 1;
+  }
+
+  .footer-trust-badges {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .trust-badge img {
+    height: 40px;
+    width: auto;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+  }
+
+  .trust-badge:hover img {
+    opacity: 1;
+  }
+
+  /* Back to Top */
+  .back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 50px;
+    height: 50px;
+    background: var(--color-accent);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-large);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+  }
+
+  .back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .back-to-top:hover {
+    background: var(--color-gold);
+    transform: translateY(-2px);
+  }
+
+  /* Loading Spinner */
+  .loading-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1024px) {
+    .newsletter-wrapper {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .footer-content {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .footer-navigation {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-bottom-content {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 1.5rem;
+    }
+
+    .footer-legal {
+      align-items: center;
+    }
+
+    .footer-trust {
+      align-items: center;
+    }
+
+    .payment-icons {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .footer-newsletter {
+      padding: 3rem 0;
+    }
+
+    .newsletter-title {
+      font-size: 2rem;
+    }
+
+    .newsletter-input-wrapper {
+      flex-direction: column;
+    }
+
+    .newsletter-submit {
+      justify-content: center;
+    }
+
+    .footer-main {
+      padding: 3rem 0;
+    }
+
+    .footer-navigation {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .footer-legal-links {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .social-links {
+      justify-content: center;
+    }
+
+    .footer-info {
+      text-align: center;
+      max-width: none;
+    }
+
+    .back-to-top {
+      width: 44px;
+      height: 44px;
+      bottom: 1rem;
+      right: 1rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer-newsletter {
+      padding: 2rem 0;
+    }
+
+    .newsletter-title {
+      font-size: 1.75rem;
+    }
+
+    .footer-main {
+      padding: 2rem 0;
+    }
+
+    .footer-bottom {
+      padding: 1.5rem 0;
+    }
+
+    .footer-trust-badges {
+      justify-content: center;
+    }
+
+    .payment-icons {
+      gap: 0.25rem;
+    }
+
+    .payment-icon {
+      height: 20px;
+    }
+  }
+
+  /* Dark Mode Adjustments */
+  @media (prefers-color-scheme: dark) {
+    .footer-newsletter-block {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .newsletter-input-wrapper,
+    .newsletter-input-group {
+      background: rgba(255, 255, 255, 0.12);
+    }
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top,
+    .social-link,
+    .footer-menu-link,
+    .newsletter-submit {
+      transition: none;
+    }
+
+    .loading-spinner {
+      animation: none;
+    }
+  }
+
+  /* High Contrast Mode */
+  @media (prefers-contrast: high) {
+    .footer {
+      border-top: 2px solid white;
+    }
+
+    .social-link,
+    .footer-newsletter-block {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .newsletter-input-wrapper,
+    .newsletter-input-group {
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+  }
+
+  /* Print Styles */
+  @media print {
+    .footer-newsletter,
+    .back-to-top,
+    .social-links {
+      display: none;
+    }
+
+    .footer {
+      background: white;
+      color: black;
+    }
+
+    .footer-main {
+      padding: 2rem 0;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "shopify-section-footer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Footer Style"
+    },
+    {
+      "type": "select",
+      "id": "footer_style",
+      "label": "Footer style",
+      "options": [
+        {
+          "value": "default",
+          "label": "Default"
+        },
+        {
+          "value": "minimal",
+          "label": "Minimal"
+        },
+        {
+          "value": "modern",
+          "label": "Modern"
+        }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter signup",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Stay in the loop"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_text",
+      "label": "Newsletter text",
+      "default": "Subscribe to get special offers, free giveaways, and exclusive deals."
+    },
+    {
+      "type": "text",
+      "id": "newsletter_placeholder",
+      "label": "Email placeholder",
+      "default": "Enter your email"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_button_text",
+      "label": "Button text",
+      "default": "Subscribe"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_privacy_text",
+      "label": "Privacy text",
+      "default": "We respect your privacy. Unsubscribe at any time."
+    },
+    {
+      "type": "image_picker",
+      "id": "newsletter_image",
+      "label": "Newsletter image"
+    },
+    {
+      "type": "header",
+      "content": "Footer Information"
+    },
+    {
+      "type": "image_picker",
+      "id": "footer_logo",
+      "label": "Footer logo"
+    },
+    {
+      "type": "richtext",
+      "id": "footer_description",
+      "label": "Footer description"
+    },
+    {
+      "type": "text",
+      "id": "footer_phone",
+      "label": "Phone number"
+    },
+    {
+      "type": "text",
+      "id": "footer_email",
+      "label": "Email address"
+    },
+    {
+      "type": "textarea",
+      "id": "footer_address",
+      "label": "Address"
+    },
+    {
+      "type": "header",
+      "content": "Social Media"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_links",
+      "label": "Show social media links",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "social_heading",
+      "label": "Social media heading",
+      "default": "Follow us"
+    },
+    {
+      "type": "url",
+      "id": "social_facebook_link",
+      "label": "Facebook"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram_link",
+      "label": "Instagram"
+    },
+    {
+      "type": "url",
+      "id": "social_twitter_link",
+      "label": "Twitter"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube_link",
+      "label": "YouTube"
+    },
+    {
+      "type": "url",
+      "id": "social_tiktok_link",
+      "label": "TikTok"
+    },
+    {
+      "type": "url",
+      "id": "social_linkedin_link",
+      "label": "LinkedIn"
+    },
+    {
+      "type": "header",
+      "content": "Legal & Localization"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "default": "All rights reserved."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_legal_links",
+      "label": "Show legal links",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "privacy_policy_url",
+      "label": "Privacy policy URL"
+    },
+    {
+      "type": "url",
+      "id": "terms_of_service_url",
+      "label": "Terms of service URL"
+    },
+    {
+      "type": "url",
+      "id": "refund_policy_url",
+      "label": "Refund policy URL"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language_selector",
+      "label": "Show language selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_currency_selector",
+      "label": "Show currency selector",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Payment & Trust"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "payment_heading",
+      "label": "Payment heading",
+      "default": "We accept"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_trust_badges",
+      "label": "Show trust badges",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "trust_badge_1",
+      "label": "Trust badge 1"
+    },
+    {
+      "type": "url",
+      "id": "trust_badge_link_1",
+      "label": "Trust badge 1 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "trust_badge_2",
+      "label": "Trust badge 2"
+    },
+    {
+      "type": "url",
+      "id": "trust_badge_link_2",
+      "label": "Trust badge 2 link"
+    },
+    {
+      "type": "image_picker",
+      "id": "trust_badge_3",
+      "label": "Trust badge 3"
+    },
+    {
+      "type": "url",
+      "id": "trust_badge_link_3",
+      "label": "Trust badge 3 link"
+    },
+    {
+      "type": "header",
+      "content": "Additional Features"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_back_to_top",
+      "label": "Enable back to top button",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Link List",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Quick Links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Newsletter"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Subscribe to receive updates"
+        },
+        {
+          "type": "text",
+          "id": "placeholder",
+          "label": "Email placeholder",
+          "default": "Your email"
+        }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      {
+        "type": "link_list",
+        "settings": {
+          "heading": "Quick Links",
+          "menu": "footer"
+        }
+      },
+      {
+        "type": "link_list",
+        "settings": {
+          "heading": "Customer Care",
+          "menu": "footer"
+        }
+      },
+      {
+        "type": "text",
+        "settings": {
+          "heading": "About Us",
+          "content": "<p>We are committed to providing high-quality products and exceptional customer service.</p>"
+        }
+      }
+    ]
+  }
+}
+{% endschema %}

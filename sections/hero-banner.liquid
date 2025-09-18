@@ -1,0 +1,1040 @@
+<!-- ================================================== -->
+<!-- LuxeCommerce Premium Hero Banner Section -->
+<!-- Advanced Animations, Parallax & Interactive Effects -->
+<!-- ================================================== -->
+
+{%- liquid
+  assign section_id = 'hero-banner-' | append: section.id
+  assign hero_style = section.settings.hero_style
+  assign content_position = section.settings.content_position
+  assign text_alignment = section.settings.text_alignment
+  assign enable_parallax = section.settings.enable_parallax
+  assign enable_video = section.settings.enable_video_background
+  assign overlay_opacity = section.settings.overlay_opacity
+  assign enable_particles = section.settings.enable_particles
+  assign animation_style = section.settings.animation_style
+-%}
+
+<section
+  id="{{ section_id }}"
+  class="hero-banner hero-banner--{{ hero_style }} hero-banner--{{ content_position }} hero-banner--{{ text_alignment }}{% if enable_parallax %} hero-banner--parallax{% endif %}{% if enable_video %} hero-banner--video{% endif %}{% if enable_particles %} hero-banner--particles{% endif %}"
+  data-section-type="hero-banner"
+  data-section-id="{{ section.id }}"
+  data-animation-style="{{ animation_style }}"
+>
+  <!-- Background Container -->
+  <div class="hero-background">
+    <!-- Image Background -->
+    {%- if section.settings.background_image != blank -%}
+      <div
+        class="hero-image-container{% if enable_parallax %} parallax{% endif %}"
+        data-parallax-speed="0.5"
+      >
+        <!-- Desktop Image -->
+        <img
+          class="hero-image hero-image--desktop"
+          src="{{ section.settings.background_image | image_url: width: 1920 }}"
+          alt="{{ section.settings.background_image.alt | escape }}"
+          sizes="100vw"
+          srcset="
+            {{ section.settings.background_image | image_url: width: 768 }} 768w,
+            {{ section.settings.background_image | image_url: width: 1024 }} 1024w,
+            {{ section.settings.background_image | image_url: width: 1366 }} 1366w,
+            {{ section.settings.background_image | image_url: width: 1600 }} 1600w,
+            {{ section.settings.background_image | image_url: width: 1920 }} 1920w
+          "
+          loading="eager"
+        >
+
+        <!-- Mobile Image (Optional) -->
+        {%- if section.settings.mobile_background_image != blank -%}
+          <img
+            class="hero-image hero-image--mobile"
+            src="{{ section.settings.mobile_background_image | image_url: width: 768 }}"
+            alt="{{ section.settings.mobile_background_image.alt | escape }}"
+            loading="eager"
+          >
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <!-- Video Background -->
+    {%- if enable_video and section.settings.video_url != blank -%}
+      <div class="hero-video-container">
+        <video
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="{{ section.settings.background_image | image_url: width: 1920 }}"
+        >
+          <source src="{{ section.settings.video_url }}" type="video/mp4">
+          <!-- Fallback for browsers that don't support video -->
+          <img
+            src="{{ section.settings.background_image | image_url: width: 1920 }}"
+            alt="{{ section.settings.background_image.alt | escape }}"
+          >
+        </video>
+      </div>
+    {%- endif -%}
+
+    <!-- Gradient Overlay -->
+    {%- if overlay_opacity > 0 -%}
+      <div
+        class="hero-overlay"
+        style="
+          background: {{ section.settings.overlay_color | color_modify: 'alpha', overlay_opacity | divided_by: 100.0 }};
+          {%- if section.settings.overlay_gradient -%}
+            background: {{ section.settings.overlay_gradient }};
+            opacity: {{ overlay_opacity | divided_by: 100.0 }};
+          {%- endif -%}
+        "
+      ></div>
+    {%- endif -%}
+
+    <!-- Particle Effects -->
+    {%- if enable_particles -%}
+      <div class="hero-particles" data-particles-config="{{ section.settings.particles_config }}">
+        <canvas class="particles-canvas"></canvas>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- Hero Content -->
+  <div class="container">
+    <div class="hero-content-wrapper">
+      <div class="hero-content animate-on-scroll" data-animation="{{ animation_style }}">
+        <!-- Badge/Label -->
+        {%- if section.settings.badge_text != blank -%}
+          <div
+            class="hero-badge animate-on-scroll"
+            data-animation="fadeInUp"
+            data-delay="100"
+          >
+            <span class="hero-badge-text">{{ section.settings.badge_text }}</span>
+          </div>
+        {%- endif -%}
+
+        <!-- Main Heading -->
+        {%- if section.settings.heading != blank -%}
+          <h1
+            class="hero-heading animate-on-scroll"
+            data-animation="fadeInUp"
+            data-delay="200"
+          >
+            {%- liquid
+              assign heading_parts = section.settings.heading | split: section.settings.highlight_word
+              if section.settings.highlight_word != blank and heading_parts.size > 1
+                echo heading_parts.first
+                echo '<span class="hero-heading-highlight">' | append: section.settings.highlight_word | append: '</span>'
+                echo heading_parts.last
+              else
+                echo section.settings.heading
+              endif
+            -%}
+          </h1>
+        {%- endif -%}
+
+        <!-- Subheading -->
+        {%- if section.settings.subheading != blank -%}
+          <div
+            class="hero-subheading animate-on-scroll"
+            data-animation="fadeInUp"
+            data-delay="300"
+          >
+            {{ section.settings.subheading }}
+          </div>
+        {%- endif -%}
+
+        <!-- Description -->
+        {%- if section.settings.description != blank -%}
+          <div
+            class="hero-description animate-on-scroll"
+            data-animation="fadeInUp"
+            data-delay="400"
+          >
+            {{ section.settings.description }}
+          </div>
+        {%- endif -%}
+
+        <!-- Call to Action Buttons -->
+        <div
+          class="hero-actions animate-on-scroll"
+          data-animation="fadeInUp"
+          data-delay="500"
+        >
+          <!-- Primary CTA -->
+          {%- if section.settings.button_label != blank -%}
+            <a
+              href="{{ section.settings.button_link | default: '#' }}"
+              class="hero-button hero-button--primary button button--{{ section.settings.button_style }} hover-lift"
+            >
+              {%- if section.settings.button_icon != blank -%}
+                {% render 'icon', icon: section.settings.button_icon %}
+              {%- endif -%}
+              <span>{{ section.settings.button_label }}</span>
+            </a>
+          {%- endif -%}
+
+          <!-- Secondary CTA -->
+          {%- if section.settings.button_label_2 != blank -%}
+            <a
+              href="{{ section.settings.button_link_2 | default: '#' }}"
+              class="hero-button hero-button--secondary button button--{{ section.settings.button_style_2 }} hover-lift"
+            >
+              {%- if section.settings.button_icon_2 != blank -%}
+                {% render 'icon', icon: section.settings.button_icon_2 %}
+              {%- endif -%}
+              <span>{{ section.settings.button_label_2 }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+
+        <!-- Hero Features/Stats -->
+        {%- if section.blocks.size > 0 -%}
+          <div
+            class="hero-features animate-on-scroll"
+            data-animation="fadeInUp"
+            data-delay="600"
+          >
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when 'feature' -%}
+                  <div class="hero-feature" {{ block.shopify_attributes }}>
+                    {%- if block.settings.icon != blank -%}
+                      <div class="hero-feature-icon">
+                        {% render 'icon', icon: block.settings.icon %}
+                      </div>
+                    {%- endif -%}
+                    <div class="hero-feature-content">
+                      {%- if block.settings.title != blank -%}
+                        <h3 class="hero-feature-title">{{ block.settings.title }}</h3>
+                      {%- endif -%}
+                      {%- if block.settings.description != blank -%}
+                        <p class="hero-feature-description">{{ block.settings.description }}</p>
+                      {%- endif -%}
+                    </div>
+                  </div>
+
+                {%- when 'statistic' -%}
+                  <div class="hero-stat" {{ block.shopify_attributes }}>
+                    <div class="hero-stat-number" data-counter="{{ block.settings.number }}">
+                      {{ block.settings.number }}
+                    </div>
+                    <div class="hero-stat-label">{{ block.settings.label }}</div>
+                  </div>
+
+                {%- when 'trust_badge' -%}
+                  <div class="hero-trust-badge" {{ block.shopify_attributes }}>
+                    {%- if block.settings.image != blank -%}
+                      <img
+                        src="{{ block.settings.image | image_url: width: 120 }}"
+                        alt="{{ block.settings.alt_text | escape }}"
+                        loading="lazy"
+                      >
+                    {%- endif -%}
+                    {%- if block.settings.text != blank -%}
+                      <span>{{ block.settings.text }}</span>
+                    {%- endif -%}
+                  </div>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  {%- if section.settings.show_scroll_indicator -%}
+    <div
+      class="hero-scroll-indicator animate-on-scroll"
+      data-animation="fadeInUp"
+      data-delay="800"
+    >
+      <button class="scroll-down-btn" onclick="scrollToNextSection()">
+        <span class="scroll-text">{{ section.settings.scroll_text | default: 'Scroll Down' }}</span>
+        <div class="scroll-arrow">
+          {% render 'icon', icon: 'chevron-down' %}
+        </div>
+      </button>
+    </div>
+  {%- endif -%}
+
+  <!-- Interactive Elements -->
+  {%- if section.settings.enable_floating_elements -%}
+    <div class="hero-floating-elements">
+      <div class="floating-element floating-element--1" data-float-speed="2"></div>
+      <div class="floating-element floating-element--2" data-float-speed="3"></div>
+      <div class="floating-element floating-element--3" data-float-speed="1.5"></div>
+    </div>
+  {%- endif -%}
+
+  <!-- Custom CSS Variables -->
+  <style>
+    #{{ section_id }} {
+      --hero-height-desktop: {{ section.settings.height_desktop }}vh;
+      --hero-height-mobile: {{ section.settings.height_mobile }}vh;
+      --hero-content-width: {{ section.settings.content_width }}%;
+      --hero-text-color: {{ section.settings.text_color }};
+      --hero-heading-size: {{ section.settings.heading_size }}px;
+      --hero-animation-duration: {{ section.settings.animation_duration }}ms;
+    }
+
+    {%- if section.settings.custom_css != blank -%}
+      {{ section.settings.custom_css }}
+    {%- endif -%}
+  </style>
+</section>
+
+<!-- Hero Banner JavaScript -->
+<script>
+  class HeroBanner {
+    constructor(sectionId) {
+      this.section = document.getElementById(sectionId);
+      this.particles = this.section.querySelector('.hero-particles');
+      this.video = this.section.querySelector('.hero-video');
+      this.counters = this.section.querySelectorAll('[data-counter]');
+      this.floatingElements = this.section.querySelectorAll('.floating-element');
+
+      this.init();
+    }
+
+    init() {
+      this.initParticles();
+      this.initCounters();
+      this.initFloatingElements();
+      this.initVideoOptimization();
+      this.initParallaxEffects();
+      this.setupIntersectionObserver();
+    }
+
+    initParticles() {
+      if (!this.particles) return;
+
+      const canvas = this.particles.querySelector('.particles-canvas');
+      const ctx = canvas.getContext('2d');
+
+      // Set canvas size
+      const resizeCanvas = () => {
+        canvas.width = this.section.offsetWidth;
+        canvas.height = this.section.offsetHeight;
+      };
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      // Particle system
+      const particles = [];
+      const particleCount = 50;
+
+      class Particle {
+        constructor() {
+          this.x = Math.random() * canvas.width;
+          this.y = Math.random() * canvas.height;
+          this.size = Math.random() * 3 + 1;
+          this.speedX = Math.random() * 2 - 1;
+          this.speedY = Math.random() * 2 - 1;
+          this.opacity = Math.random() * 0.5 + 0.2;
+        }
+
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+
+          // Wrap around screen
+          if (this.x > canvas.width) this.x = 0;
+          if (this.x < 0) this.x = canvas.width;
+          if (this.y > canvas.height) this.y = 0;
+          if (this.y < 0) this.y = canvas.height;
+        }
+
+        draw() {
+          ctx.save();
+          ctx.globalAlpha = this.opacity;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Create particles
+      for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+      }
+
+      // Animation loop
+      const animate = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach((particle) => {
+          particle.update();
+          particle.draw();
+        });
+
+        // Draw connections
+        particles.forEach((particle, i) => {
+          particles.slice(i + 1).forEach((otherParticle) => {
+            const distance = Math.sqrt(
+              Math.pow(particle.x - otherParticle.x, 2) + Math.pow(particle.y - otherParticle.y, 2)
+            );
+
+            if (distance < 100) {
+              ctx.save();
+              ctx.globalAlpha = ((100 - distance) / 100) * 0.2;
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(particle.x, particle.y);
+              ctx.lineTo(otherParticle.x, otherParticle.y);
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+        });
+
+        requestAnimationFrame(animate);
+      };
+
+      animate();
+    }
+
+    initCounters() {
+      this.counters.forEach((counter) => {
+        const target = parseInt(counter.dataset.counter);
+        let current = 0;
+        const increment = target / 100;
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const updateCounter = () => {
+                if (current < target) {
+                  current += increment;
+                  counter.textContent = Math.floor(current);
+                  requestAnimationFrame(updateCounter);
+                } else {
+                  counter.textContent = target;
+                }
+              };
+              updateCounter();
+              observer.unobserve(counter);
+            }
+          });
+        });
+
+        observer.observe(counter);
+      });
+    }
+
+    initFloatingElements() {
+      this.floatingElements.forEach((element, index) => {
+        const speed = parseFloat(element.dataset.floatSpeed) || 1;
+        const amplitude = 20 + index * 10;
+        const frequency = 0.01 * speed;
+
+        const animate = (timestamp) => {
+          const y = Math.sin(timestamp * frequency) * amplitude;
+          const x = Math.cos(timestamp * frequency * 0.5) * (amplitude * 0.5);
+
+          element.style.transform = `translate(${x}px, ${y}px)`;
+          requestAnimationFrame(animate);
+        };
+
+        requestAnimationFrame(animate);
+      });
+    }
+
+    initVideoOptimization() {
+      if (!this.video) return;
+
+      // Pause video when not in viewport
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            this.video.play().catch(() => {
+              // Fallback if autoplay fails
+              this.video.muted = true;
+              this.video.play();
+            });
+          } else {
+            this.video.pause();
+          }
+        });
+      });
+
+      observer.observe(this.section);
+    }
+
+    initParallaxEffects() {
+      const parallaxElements = this.section.querySelectorAll('.parallax');
+
+      if (parallaxElements.length === 0) return;
+
+      const updateParallax = () => {
+        const scrollTop = window.pageYOffset;
+        const sectionTop = this.section.offsetTop;
+        const sectionHeight = this.section.offsetHeight;
+        const windowHeight = window.innerHeight;
+
+        // Only apply parallax when section is in view
+        if (scrollTop + windowHeight > sectionTop && scrollTop < sectionTop + sectionHeight) {
+          parallaxElements.forEach((element) => {
+            const speed = parseFloat(element.dataset.parallaxSpeed) || 0.5;
+            const yPos = -(scrollTop - sectionTop) * speed;
+            element.style.transform = `translateY(${yPos}px)`;
+          });
+        }
+      };
+
+      window.addEventListener('scroll', () => {
+        requestAnimationFrame(updateParallax);
+      });
+    }
+
+    setupIntersectionObserver() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              this.section.classList.add('in-view');
+
+              // Trigger staggered animations
+              const animateElements = this.section.querySelectorAll('.animate-on-scroll');
+              animateElements.forEach((element, index) => {
+                const delay = parseInt(element.dataset.delay) || index * 100;
+                setTimeout(() => {
+                  element.classList.add('animate');
+                }, delay);
+              });
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      observer.observe(this.section);
+    }
+  }
+
+  // Scroll to next section function
+  window.scrollToNextSection = function () {
+    const currentSection = document.querySelector('.hero-banner');
+    const nextSection = currentSection.nextElementSibling;
+
+    if (nextSection) {
+      nextSection.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }
+  };
+
+  // Initialize hero banner
+  document.addEventListener('DOMContentLoaded', () => {
+    const heroBanners = document.querySelectorAll('[data-section-type="hero-banner"]');
+    heroBanners.forEach((banner) => {
+      new HeroBanner(banner.id);
+    });
+  });
+
+  // Preload critical images
+  document.addEventListener('DOMContentLoaded', () => {
+    const heroImages = document.querySelectorAll('.hero-image');
+    heroImages.forEach((img) => {
+      const link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'image';
+      link.href = img.src;
+      document.head.appendChild(link);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Hero Banner",
+  "tag": "section",
+  "class": "shopify-section-hero-banner",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout & Style"
+    },
+    {
+      "type": "select",
+      "id": "hero_style",
+      "label": "Hero style",
+      "options": [
+        {
+          "value": "fullscreen",
+          "label": "Full Screen"
+        },
+        {
+          "value": "split",
+          "label": "Split Screen"
+        },
+        {
+          "value": "minimal",
+          "label": "Minimal"
+        },
+        {
+          "value": "boxed",
+          "label": "Boxed"
+        }
+      ],
+      "default": "fullscreen"
+    },
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "label": "Desktop height",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "vh",
+      "label": "Mobile height",
+      "default": 70
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Content position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "min": 40,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Content width",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_background_image",
+      "label": "Mobile background image",
+      "info": "Optional. Use a different image for mobile devices."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_parallax",
+      "label": "Enable parallax effect",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Video Background"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_background",
+      "label": "Enable video background",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "video_url",
+      "label": "Video URL",
+      "info": "MP4 format recommended. Must be hosted (YouTube/Vimeo not supported)."
+    },
+    {
+      "type": "header",
+      "content": "Overlay"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay opacity",
+      "default": 30
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "text",
+      "id": "overlay_gradient",
+      "label": "Overlay gradient",
+      "info": "CSS gradient override. Example: linear-gradient(45deg, #000, transparent)"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "info": "Small text above the main heading"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Premium Shopping Experience"
+    },
+    {
+      "type": "text",
+      "id": "highlight_word",
+      "label": "Highlight word",
+      "info": "Word from heading to highlight with accent color"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 24,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 64
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Discover luxury products with premium quality"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Experience the finest selection of premium products with exceptional quality and unmatched customer service.</p>"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Primary Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop Now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "button_style",
+      "label": "Button style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "ghost",
+          "label": "Ghost"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "text",
+      "id": "button_icon",
+      "label": "Button icon",
+      "info": "Icon name (e.g., shopping-bag, arrow-right)"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "Second button label"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Second button link"
+    },
+    {
+      "type": "select",
+      "id": "button_style_2",
+      "label": "Second button style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "ghost",
+          "label": "Ghost"
+        }
+      ],
+      "default": "ghost"
+    },
+    {
+      "type": "text",
+      "id": "button_icon_2",
+      "label": "Second button icon"
+    },
+    {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
+      "type": "select",
+      "id": "animation_style",
+      "label": "Animation style",
+      "options": [
+        {
+          "value": "fadeInUp",
+          "label": "Fade In Up"
+        },
+        {
+          "value": "fadeInDown",
+          "label": "Fade In Down"
+        },
+        {
+          "value": "fadeInLeft",
+          "label": "Fade In Left"
+        },
+        {
+          "value": "fadeInRight",
+          "label": "Fade In Right"
+        },
+        {
+          "value": "zoomIn",
+          "label": "Zoom In"
+        },
+        {
+          "value": "bounceIn",
+          "label": "Bounce In"
+        }
+      ],
+      "default": "fadeInUp"
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "min": 300,
+      "max": 1500,
+      "step": 100,
+      "unit": "ms",
+      "label": "Animation duration",
+      "default": 800
+    },
+    {
+      "type": "header",
+      "content": "Advanced Effects"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_particles",
+      "label": "Enable particle effects",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_floating_elements",
+      "label": "Enable floating elements",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Scroll Indicator"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_scroll_indicator",
+      "label": "Show scroll indicator",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "scroll_text",
+      "label": "Scroll indicator text",
+      "default": "Scroll Down"
+    },
+    {
+      "type": "header",
+      "content": "Custom CSS"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "Custom CSS",
+      "info": "Add custom CSS for this section"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon name",
+          "info": "Icon name (e.g., truck, shield, star)"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Feature title"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Feature description"
+        }
+      ]
+    },
+    {
+      "type": "statistic",
+      "name": "Statistic",
+      "settings": [
+        {
+          "type": "number",
+          "id": "number",
+          "label": "Number",
+          "default": 1000
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Happy Customers"
+        }
+      ]
+    },
+    {
+      "type": "trust_badge",
+      "name": "Trust Badge",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Badge image"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Badge text"
+        },
+        {
+          "type": "text",
+          "id": "alt_text",
+          "label": "Alt text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "truck",
+            "title": "Free Shipping",
+            "description": "On orders over $100"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure Payment",
+            "description": "100% protected"
+          }
+        },
+        {
+          "type": "statistic",
+          "settings": {
+            "number": 50000,
+            "label": "Happy Customers"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

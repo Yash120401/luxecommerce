@@ -1,0 +1,724 @@
+<!-- ================================================== -->
+<!-- LuxeCommerce Premium Icon System -->
+<!-- SVG Icons with Dynamic Loading & Custom Properties -->
+<!-- ================================================== -->
+
+<svg
+  class="{{ icon_class }}"
+  width="{{ size_value }}"
+  height="{{ size_value }}"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="{{ stroke_width }}"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  {%- if color %}
+    style="color: {{ color }};"
+  {% endif -%}
+  {%- if title %}
+    aria-labelledby="icon-title-{{ icon }}"
+  {% else %}
+    aria-hidden="true"
+  {% endif -%}
+  {%- if loading == 'lazy' %}
+    loading="lazy"
+  {% endif -%}
+>
+  {%- if title -%}
+    <title id="icon-title-{{ icon }}">{{ title }}</title>
+  {%- endif -%}
+
+  {%- case icon -%}
+
+    {%- comment -%} ECOMMERCE ICONS {%- endcomment -%}
+    {%- when 'shopping-bag' -%}
+      <path d="M6 2l3 6v8a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2V8l3-6"/>
+      <path d="M6 8h12"/>
+      <circle cx="9" cy="12" r="1"/>
+      <circle cx="15" cy="12" r="1"/>
+
+    {%- when 'shopping-cart' -%}
+      <circle cx="9" cy="21" r="1"/>
+      <circle cx="20" cy="21" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+
+    {%- when 'heart' -%}
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+
+    {%- when 'heart-filled' -%}
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="currentColor"/>
+
+    {%- when 'eye' -%}
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+      <circle cx="12" cy="12" r="3"/>
+
+    {%- when 'package' -%}
+      <line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/>
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <polyline points="3.27,6.96 12,12.01 20.73,6.96"/>
+      <line x1="12" y1="22.08" x2="12" y2="12"/>
+
+    {%- when 'gift' -%}
+      <polyline points="20,12 20,22 4,22 4,12"/>
+      <rect x="2" y="7" width="20" height="5"/>
+      <line x1="12" y1="22" x2="12" y2="7"/>
+      <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+      <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+
+    {%- when 'tag' -%}
+      <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+      <line x1="7" y1="7" x2="7.01" y2="7"/>
+
+    {%- when 'percent' -%}
+      <line x1="19" y1="5" x2="5" y2="19"/>
+      <circle cx="6.5" cy="6.5" r="2.5"/>
+      <circle cx="17.5" cy="17.5" r="2.5"/>
+
+    {%- when 'credit-card' -%}
+      <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+      <line x1="1" y1="10" x2="23" y2="10"/>
+
+    {%- comment -%} NAVIGATION ICONS {%- endcomment -%}
+    {%- when 'menu' -%}
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+
+    {%- when 'x' -%}
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+
+    {%- when 'chevron-down' -%}
+      <polyline points="6,9 12,15 18,9"/>
+
+    {%- when 'chevron-up' -%}
+      <polyline points="18,15 12,9 6,15"/>
+
+    {%- when 'chevron-left' -%}
+      <polyline points="15,18 9,12 15,6"/>
+
+    {%- when 'chevron-right' -%}
+      <polyline points="9,6 15,12 9,18"/>
+
+    {%- when 'arrow-up' -%}
+      <line x1="12" y1="19" x2="12" y2="5"/>
+      <polyline points="5,12 12,5 19,12"/>
+
+    {%- when 'arrow-down' -%}
+      <line x1="12" y1="5" x2="12" y2="19"/>
+      <polyline points="19,12 12,19 5,12"/>
+
+    {%- when 'arrow-left' -%}
+      <line x1="19" y1="12" x2="5" y2="12"/>
+      <polyline points="12,19 5,12 12,5"/>
+
+    {%- when 'arrow-right' -%}
+      <line x1="5" y1="12" x2="19" y2="12"/>
+      <polyline points="12,5 19,12 12,19"/>
+
+    {%- when 'external-link' -%}
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+      <polyline points="15,3 21,3 21,9"/>
+      <line x1="10" y1="14" x2="21" y2="3"/>
+
+    {%- comment -%} SEARCH & FILTER ICONS {%- endcomment -%}
+    {%- when 'search' -%}
+      <circle cx="11" cy="11" r="8"/>
+      <path d="M21 21l-4.35-4.35"/>
+
+    {%- when 'filter' -%}
+      <polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46"/>
+
+    {%- when 'sort-asc' -%}
+      <path d="M3 6h18"/>
+      <path d="M7 12h10"/>
+      <path d="M10 18h4"/>
+
+    {%- when 'sort-desc' -%}
+      <path d="M10 6h4"/>
+      <path d="M7 12h10"/>
+      <path d="M3 18h18"/>
+
+    {%- comment -%} USER & SOCIAL ICONS {%- endcomment -%}
+    {%- when 'user' -%}
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+      <circle cx="12" cy="7" r="4"/>
+
+    {%- when 'users' -%}
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+
+    {%- when 'facebook' -%}
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+
+    {%- when 'instagram' -%}
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+
+    {%- when 'twitter' -%}
+      <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+
+    {%- when 'youtube' -%}
+      <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/>
+      <polygon points="9.75,15.02 15.5,11.75 9.75,8.48"/>
+
+    {%- when 'tiktok' -%}
+      <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+
+    {%- when 'linkedin' -%}
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+      <rect x="2" y="9" width="4" height="12"/>
+      <circle cx="4" cy="4" r="2"/>
+
+    {%- comment -%} COMMUNICATION ICONS {%- endcomment -%}
+    {%- when 'mail' -%}
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+      <polyline points="22,6 12,13 2,6"/>
+
+    {%- when 'phone' -%}
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+
+    {%- when 'message-circle' -%}
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+
+    {%- when 'whatsapp' -%}
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      <path d="M16.5 14.5s.5-.5.5-1.5-1-2-1-2-1.5-.5-2-.5-2.5 1-2.5 1 .5 1.5.5 2.5"/>
+
+    {%- comment -%} INTERFACE ICONS {%- endcomment -%}
+    {%- when 'grid' -%}
+      <rect x="3" y="3" width="7" height="7"/>
+      <rect x="14" y="3" width="7" height="7"/>
+      <rect x="14" y="14" width="7" height="7"/>
+      <rect x="3" y="14" width="7" height="7"/>
+
+    {%- when 'list' -%}
+      <line x1="8" y1="6" x2="21" y2="6"/>
+      <line x1="8" y1="12" x2="21" y2="12"/>
+      <line x1="8" y1="18" x2="21" y2="18"/>
+      <line x1="3" y1="6" x2="3.01" y2="6"/>
+      <line x1="3" y1="12" x2="3.01" y2="12"/>
+      <line x1="3" y1="18" x2="3.01" y2="18"/>
+
+    {%- when 'image' -%}
+      <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+      <circle cx="8.5" cy="8.5" r="1.5"/>
+      <polyline points="21,15 16,10 5,21"/>
+
+    {%- when 'play' -%}
+      <polygon points="5,3 19,12 5,21"/>
+
+    {%- when 'pause' -%}
+      <rect x="6" y="4" width="4" height="16"/>
+      <rect x="14" y="4" width="4" height="16"/>
+
+    {%- when 'volume-2' -%}
+      <polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+
+    {%- when 'volume-x' -%}
+      <polygon points="11,5 6,9 2,9 2,15 6,15 11,19"/>
+      <line x1="23" y1="9" x2="17" y2="15"/>
+      <line x1="17" y1="9" x2="23" y2="15"/>
+
+    {%- comment -%} STATUS & FEEDBACK ICONS {%- endcomment -%}
+    {%- when 'check' -%}
+      <polyline points="20,6 9,17 4,12"/>
+
+    {%- when 'check-circle' -%}
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+      <polyline points="22,4 12,14.01 9,11.01"/>
+
+    {%- when 'x-circle' -%}
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="15" y1="9" x2="9" y2="15"/>
+      <line x1="9" y1="9" x2="15" y2="15"/>
+
+    {%- when 'alert-circle' -%}
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="12"/>
+      <line x1="12" y1="16" x2="12.01" y2="16"/>
+
+    {%- when 'alert-triangle' -%}
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+      <line x1="12" y1="9" x2="12" y2="13"/>
+      <line x1="12" y1="17" x2="12.01" y2="17"/>
+
+    {%- when 'info' -%}
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="16" x2="12" y2="12"/>
+      <line x1="12" y1="8" x2="12.01" y2="8"/>
+
+    {%- comment -%} UTILITY ICONS {%- endcomment -%}
+    {%- when 'settings' -%}
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+
+    {%- when 'edit' -%}
+      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+
+    {%- when 'trash-2' -%}
+      <polyline points="3,6 5,6 21,6"/>
+      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+      <line x1="10" y1="11" x2="10" y2="17"/>
+      <line x1="14" y1="11" x2="14" y2="17"/>
+
+    {%- when 'copy' -%}
+      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+
+    {%- when 'download' -%}
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="7,10 12,15 17,10"/>
+      <line x1="12" y1="15" x2="12" y2="3"/>
+
+    {%- when 'upload' -%}
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="17,8 12,3 7,8"/>
+      <line x1="12" y1="3" x2="12" y2="15"/>
+
+    {%- comment -%} SHIPPING & DELIVERY ICONS {%- endcomment -%}
+    {%- when 'truck' -%}
+      <rect x="1" y="3" width="15" height="13"/>
+      <polygon points="16,8 20,8 23,11 23,16 16,16"/>
+      <circle cx="5.5" cy="18.5" r="2.5"/>
+      <circle cx="18.5" cy="18.5" r="2.5"/>
+
+    {%- when 'plane' -%}
+      <path d="M23 12l-6.5-2 3.5-5.5-5-3-4 7-4-1-1-3.5-2 2 2 6.5-6 2.5 2 1.5 8-1.5-2 4 5-2 4-7z"/>
+
+    {%- when 'globe' -%}
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="2" y1="12" x2="22" y2="12"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+
+    {%- comment -%} SECURITY & TRUST ICONS {%- endcomment -%}
+    {%- when 'shield' -%}
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+
+    {%- when 'shield-check' -%}
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      <polyline points="9,12 10.5,13.5 15,9"/>
+
+    {%- when 'lock' -%}
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+      <circle cx="12" cy="16" r="1"/>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+
+    {%- when 'unlock' -%}
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+      <circle cx="12" cy="16" r="1"/>
+      <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+
+    {%- comment -%} TIME & CALENDAR ICONS {%- endcomment -%}
+    {%- when 'clock' -%}
+      <circle cx="12" cy="12" r="10"/>
+      <polyline points="12,6 12,12 16,14"/>
+
+    {%- when 'calendar' -%}
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+      <line x1="16" y1="2" x2="16" y2="6"/>
+      <line x1="8" y1="2" x2="8" y2="6"/>
+      <line x1="3" y1="10" x2="21" y2="10"/>
+
+    {%- comment -%} WEATHER & ENVIRONMENT ICONS {%- endcomment -%}
+    {%- when 'sun' -%}
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/>
+      <line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/>
+      <line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+
+    {%- when 'moon' -%}
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+
+    {%- when 'star' -%}
+      <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+
+    {%- when 'star-filled' -%}
+      <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" fill="currentColor"/>
+
+    {%- comment -%} ADVANCED ECOMMERCE ICONS {%- endcomment -%}
+    {%- when 'git-compare' -%}
+      <circle cx="18" cy="18" r="3"/>
+      <circle cx="6" cy="6" r="3"/>
+      <path d="M13 6h3a2 2 0 0 1 2 2v7"/>
+      <line x1="1" y1="17" x2="8" y2="17"/>
+      <polyline points="5,14 1,17 5,20"/>
+
+    {%- when 'zap' -%}
+      <polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/>
+
+    {%- when 'trending-up' -%}
+      <polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/>
+      <polyline points="17,6 23,6 23,12"/>
+
+    {%- when 'trending-down' -%}
+      <polyline points="23,18 13.5,8.5 8.5,13.5 1,6"/>
+      <polyline points="17,18 23,18 23,12"/>
+
+    {%- when 'activity' -%}
+      <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+
+    {%- when 'bar-chart' -%}
+      <line x1="12" y1="20" x2="12" y2="10"/>
+      <line x1="18" y1="20" x2="18" y2="4"/>
+      <line x1="6" y1="20" x2="6" y2="16"/>
+
+    {%- when 'pie-chart' -%}
+      <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+      <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+
+    {%- comment -%} 3D & ADVANCED FEATURES {%- endcomment -%}
+    {%- when 'rotate-3d' -%}
+      <path d="M16.466 7.5C15.643 4.237 13.952 2 12 2 9.239 2 7 5.791 7 10.5s2.239 8.5 5 8.5c1.952 0 3.643-2.237 4.466-5.5"/>
+      <circle cx="12" cy="12" r="2"/>
+      <path d="M19 7.5L16.5 10 19 12.5"/>
+
+    {%- when 'box' -%}
+      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      <polyline points="3.27,6.96 12,12.01 20.73,6.96"/>
+      <line x1="12" y1="22.08" x2="12" y2="12"/>
+
+    {%- when 'layers' -%}
+      <polygon points="12,2 2,7 12,12 22,7"/>
+      <polyline points="2,17 12,22 22,17"/>
+      <polyline points="2,12 12,17 22,12"/>
+
+    {%- comment -%} MEDIA ICONS {%- endcomment -%}
+    {%- when 'camera' -%}
+      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+      <circle cx="12" cy="13" r="4"/>
+
+    {%- when 'video' -%}
+      <polygon points="23,7 16,12 23,17"/>
+      <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+
+    {%- when 'headphones' -%}
+      <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+      <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+
+    {%- comment -%} NOTIFICATIONS & ALERTS {%- endcomment -%}
+    {%- when 'bell' -%}
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+      <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+
+    {%- when 'bell-off' -%}
+      <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      <path d="M18.63 13A17.89 17.89 0 0 1 18 8"/>
+      <path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/>
+      <path d="M18 8a6 6 0 0 0-9.33-5"/>
+      <line x1="1" y1="1" x2="23" y2="23"/>
+
+    {%- when 'megaphone' -%}
+      <path d="M3 11l18-5v12L3 14v-3z"/>
+      <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>
+
+    {%- comment -%} PLUS & MINUS ICONS {%- endcomment -%}
+    {%- when 'plus' -%}
+      <line x1="12" y1="5" x2="12" y2="19"/>
+      <line x1="5" y1="12" x2="19" y2="12"/>
+
+    {%- when 'minus' -%}
+      <line x1="5" y1="12" x2="19" y2="12"/>
+
+    {%- when 'plus-circle' -%}
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="16"/>
+      <line x1="8" y1="12" x2="16" y2="12"/>
+
+    {%- when 'minus-circle' -%}
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="8" y1="12" x2="16" y2="12"/>
+
+    {%- comment -%} FALLBACK FOR UNKNOWN ICONS {%- endcomment -%}
+    {%- else -%}
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="12" y1="8" x2="12" y2="12"/>
+      <line x1="12" y1="16" x2="12.01" y2="16"/>
+
+  {%- endcase -%}
+</svg>
+
+<!-- Icon System Styles -->
+<style>
+  .icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: middle;
+    color: currentColor;
+    transition: all 0.2s ease;
+  }
+
+  /* Icon Sizes */
+  .icon--small {
+    width: 16px;
+    height: 16px;
+  }
+
+  .icon--medium {
+    width: 24px;
+    height: 24px;
+  }
+
+  .icon--large {
+    width: 32px;
+    height: 32px;
+  }
+
+  .icon--xlarge {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* Interactive Icons */
+  .icon--interactive {
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .icon--interactive:hover {
+    transform: scale(1.1);
+  }
+
+  /* Icon Colors */
+  .icon--primary { color: var(--color-primary, #1a1a2e); }
+  .icon--secondary { color: var(--color-secondary, #16213e); }
+  .icon--accent { color: var(--color-accent, #e94560); }
+  .icon--gold { color: var(--color-gold, #f5c842); }
+  .icon--success { color: #28a745; }
+  .icon--warning { color: #ffc107; }
+  .icon--danger { color: #dc3545; }
+  .icon--info { color: #17a2b8; }
+  .icon--light { color: var(--color-text-light, #666666); }
+  .icon--white { color: #ffffff; }
+  .icon--black { color: #000000; }
+
+  /* Icon Animations */
+  .icon--spin {
+    animation: icon-spin 1s linear infinite;
+  }
+
+  .icon--pulse {
+    animation: icon-pulse 2s ease-in-out infinite;
+  }
+
+  .icon--bounce {
+    animation: icon-bounce 1s ease-in-out infinite;
+  }
+
+  @keyframes icon-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  @keyframes icon-pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes icon-bounce {
+    0%, 20%, 50%, 80%, 100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-10px);
+    }
+    60% {
+      transform: translateY(-5px);
+    }
+  }
+
+  /* Icon Buttons */
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    background: transparent;
+    border: none;
+    border-radius: var(--border-radius, 8px);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: currentColor;
+  }
+
+  .icon-button:hover {
+    background: rgba(0, 0, 0, 0.05);
+    transform: translateY(-1px);
+  }
+
+  .icon-button:active {
+    transform: translateY(0);
+  }
+
+  /* Dark mode icon adjustments */
+  @media (prefers-color-scheme: dark) {
+    .icon-button:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  /* Reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    .icon,
+    .icon--interactive,
+    .icon-button {
+      transition: none;
+    }
+
+    .icon--interactive:hover {
+      transform: none;
+    }
+
+    .icon--spin,
+    .icon--pulse,
+    .icon--bounce {
+      animation: none;
+    }
+  }
+
+  /* High contrast mode */
+  @media (prefers-contrast: high) {
+    .icon {
+      stroke-width: 3;
+    }
+  }
+
+  /* Print styles */
+  @media print {
+    .icon--interactive,
+    .icon-button {
+      cursor: default;
+    }
+
+    .icon--interactive:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<!-- Icon System JavaScript for Dynamic Loading -->
+<script>
+  // Icon system utilities
+  window.IconSystem = {
+    // Dynamically create icon element
+    create: function (iconName, options = {}) {
+      const { size = 'medium', className = '', color = '', title = '', strokeWidth = '2' } = options;
+
+      const iconHTML = `{% render 'icon', icon: '${iconName}', size: '${size}', class: '${className}', title: '${title}', color: '${color}', stroke_width: '${strokeWidth}' %}`;
+
+      const tempDiv = document.createElement('div');
+      tempDiv.innerHTML = iconHTML;
+      return tempDiv.firstElementChild;
+    },
+
+    // Add icon to existing element
+    addTo: function (element, iconName, options = {}) {
+      const icon = this.create(iconName, options);
+      element.appendChild(icon);
+      return icon;
+    },
+
+    // Replace element content with icon
+    replace: function (element, iconName, options = {}) {
+      element.innerHTML = '';
+      return this.addTo(element, iconName, options);
+    },
+
+    // Animate existing icon
+    animate: function (iconElement, animationType) {
+      iconElement.classList.remove('icon--spin', 'icon--pulse', 'icon--bounce');
+
+      if (animationType) {
+        iconElement.classList.add(`icon--${animationType}`);
+      }
+    },
+
+    // Change icon color
+    setColor: function (iconElement, color) {
+      iconElement.classList.remove(
+        'icon--primary',
+        'icon--secondary',
+        'icon--accent',
+        'icon--gold',
+        'icon--success',
+        'icon--warning',
+        'icon--danger',
+        'icon--info',
+        'icon--light',
+        'icon--white',
+        'icon--black'
+      );
+
+      if (color.startsWith('--') || color.startsWith('#') || color.includes('rgb')) {
+        iconElement.style.color = color;
+      } else {
+        iconElement.classList.add(`icon--${color}`);
+      }
+    },
+
+    // Change icon size
+    setSize: function (iconElement, size) {
+      iconElement.classList.remove('icon--small', 'icon--medium', 'icon--large', 'icon--xlarge');
+
+      if (['small', 'medium', 'large', 'xlarge'].includes(size)) {
+        iconElement.classList.add(`icon--${size}`);
+      } else {
+        // Custom size
+        iconElement.style.width = size.includes('px') ? size : size + 'px';
+        iconElement.style.height = size.includes('px') ? size : size + 'px';
+      }
+    },
+
+    // Create icon button
+    createButton: function (iconName, options = {}) {
+      const { size = 'medium', className = '', onclick = null, ariaLabel = '', ...iconOptions } = options;
+
+      const button = document.createElement('button');
+      button.className = `icon-button ${className}`;
+      button.setAttribute('aria-label', ariaLabel);
+
+      if (onclick && typeof onclick === 'function') {
+        button.addEventListener('click', onclick);
+      }
+
+      this.addTo(button, iconName, { ...iconOptions, size });
+      return button;
+    },
+  };
+
+  // Auto-initialize interactive icons
+  document.addEventListener('DOMContentLoaded', function () {
+    // Add click handlers for interactive icons
+    document.querySelectorAll('.icon--interactive').forEach((icon) => {
+      icon.addEventListener('click', function (e) {
+        // Add click animation
+        this.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          this.style.transform = '';
+        }, 150);
+      });
+    });
+
+    // Auto-detect icons that should have tooltips
+    document.querySelectorAll('.icon[title]').forEach((icon) => {
+      icon.style.cursor = 'help';
+    });
+  });
+</script>

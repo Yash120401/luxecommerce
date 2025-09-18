@@ -1,0 +1,1167 @@
+<!-- ================================================== -->
+<!-- LuxeCommerce Featured Products Section -->
+<!-- Advanced Filtering, Animations & Premium Effects -->
+<!-- ================================================== -->
+
+{%- liquid
+  assign section_id = 'featured-products-' | append: section.id
+  assign collection_handle = section.settings.collection
+  assign products_per_row = section.settings.products_per_row
+  assign products_limit = section.settings.products_limit
+  assign enable_filtering = section.settings.enable_filtering
+  assign enable_sorting = section.settings.enable_sorting
+  assign enable_quick_view = section.settings.enable_quick_view
+  assign enable_3d_hover = section.settings.enable_3d_hover
+  assign animation_style = section.settings.animation_style
+  assign show_vendor = section.settings.show_vendor
+  assign show_reviews = section.settings.show_reviews
+  assign enable_wishlist = section.settings.enable_wishlist
+  assign enable_compare = section.settings.enable_compare
+-%}
+
+<section
+  id="{{ section_id }}"
+  class="featured-products section{% if section.settings.enable_background %} section--has-background{% endif %}{% if enable_3d_hover %} products--3d-hover{% endif %}"
+  data-section-type="featured-products"
+  data-section-id="{{ section.id }}"
+  data-animation-style="{{ animation_style }}"
+>
+  <!-- Background Elements -->
+  {%- if section.settings.enable_background -%}
+    <div class="section-background">
+      {%- if section.settings.background_image != blank -%}
+        <div class="section-bg-image">
+          <img
+            src="{{ section.settings.background_image | image_url: width: 1920 }}"
+            alt="{{ section.settings.background_image.alt | escape }}"
+            loading="lazy"
+          >
+        </div>
+      {%- endif -%}
+      {%- if section.settings.background_overlay_opacity > 0 -%}
+        <div
+          class="section-bg-overlay"
+          style="background: {{ section.settings.background_overlay_color }}; opacity: {{ section.settings.background_overlay_opacity | divided_by: 100.0 }};"
+        ></div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="container">
+    <!-- Section Header -->
+    <div class="section-header text-center animate-on-scroll" data-animation="fadeInUp">
+      {%- if section.settings.badge_text != blank -%}
+        <div class="section-badge">
+          <span class="badge-text">{{ section.settings.badge_text }}</span>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="section-title">
+          {%- liquid
+            assign heading_parts = section.settings.heading | split: section.settings.highlight_word
+            if section.settings.highlight_word != blank and heading_parts.size > 1
+              echo heading_parts.first
+              echo '<span class="section-title-highlight">' | append: section.settings.highlight_word | append: '</span>'
+              echo heading_parts.last
+            else
+              echo section.settings.heading
+            endif
+          -%}
+        </h2>
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <div class="section-description">
+          {{ section.settings.description }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Filters and Sorting -->
+    {%- if enable_filtering or enable_sorting -%}
+      <div class="products-toolbar animate-on-scroll" data-animation="fadeInUp" data-delay="200">
+        <!-- Product Filters -->
+        {%- if enable_filtering -%}
+          <div class="products-filters">
+            <button class="filters-toggle" data-filters-toggle>
+              {% render 'icon', icon: 'filter' %}
+              <span>Filters</span>
+              <span class="filters-count" data-filters-count></span>
+            </button>
+
+            <div class="filters-dropdown" data-filters-dropdown>
+              <div class="filters-content">
+                <!-- Price Filter -->
+                <div class="filter-group">
+                  <h4 class="filter-title">Price Range</h4>
+                  <div class="price-filter">
+                    <div class="price-inputs">
+                      <input type="number" class="price-input" data-price="min" placeholder="Min" min="0">
+                      <span class="price-separator">-</span>
+                      <input type="number" class="price-input" data-price="max" placeholder="Max" min="0">
+                    </div>
+                    <button class="apply-price-filter button button--small">Apply</button>
+                  </div>
+                </div>
+
+                <!-- Type Filter -->
+                <div class="filter-group">
+                  <h4 class="filter-title">Product Type</h4>
+                  <div class="filter-options" data-filter-type="type">
+                    <!-- Dynamic filter options will be populated by JavaScript -->
+                  </div>
+                </div>
+
+                <!-- Vendor Filter -->
+                <div class="filter-group">
+                  <h4 class="filter-title">Brand</h4>
+                  <div class="filter-options" data-filter-type="vendor">
+                    <!-- Dynamic filter options will be populated by JavaScript -->
+                  </div>
+                </div>
+
+                <!-- Availability Filter -->
+                <div class="filter-group">
+                  <h4 class="filter-title">Availability</h4>
+                  <div class="filter-options" data-filter-type="availability">
+                    <label class="filter-option">
+                      <input type="checkbox" value="in-stock" data-filter="availability">
+                      <span class="filter-label">In Stock</span>
+                    </label>
+                    <label class="filter-option">
+                      <input type="checkbox" value="on-sale" data-filter="availability">
+                      <span class="filter-label">On Sale</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="filters-actions">
+                  <button class="clear-filters button button--ghost button--small">Clear All</button>
+                  <button class="apply-filters button button--primary button--small">Apply Filters</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endif -%}
+
+        <!-- Product Sorting -->
+        {%- if enable_sorting -%}
+          <div class="products-sorting">
+            <label for="sort-{{ section.id }}" class="sort-label">Sort by:</label>
+            <select id="sort-{{ section.id }}" class="sort-select" data-sort-products>
+              <option value="featured">Featured</option>
+              <option value="best-selling">Best Selling</option>
+              <option value="alphabetical">A-Z</option>
+              <option value="alphabetical-reverse">Z-A</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+            </select>
+          </div>
+        {%- endif -%}
+
+        <!-- View Toggle -->
+        <div class="view-toggle">
+          <button class="view-btn view-btn--grid active" data-view="grid" aria-label="Grid View">
+            {% render 'icon', icon: 'grid' %}
+          </button>
+          <button class="view-btn view-btn--list" data-view="list" aria-label="List View">
+            {% render 'icon', icon: 'list' %}
+          </button>
+        </div>
+
+        <!-- Results Count -->
+        <div class="results-count">
+          <span data-results-count>{{ collections[collection_handle].products_count | default: 0 }}</span> products
+        </div>
+      </div>
+    {%- endif -%}
+
+    <!-- Products Grid -->
+    <div class="products-container animate-on-scroll" data-animation="fadeInUp" data-delay="400">
+      <!-- Loading State -->
+      <div class="products-loading" data-products-loading style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>Loading products...</p>
+      </div>
+
+      <!-- Products Grid -->
+      <div
+        class="products-grid products-grid--{{ products_per_row }}"
+        data-products-grid
+        data-enable-quickview="{{ enable_quick_view }}"
+        data-enable-wishlist="{{ enable_wishlist }}"
+        data-enable-compare="{{ enable_compare }}"
+      >
+        {%- liquid
+          if collection_handle != blank
+            assign featured_collection = collections[collection_handle]
+            assign products_to_show = featured_collection.products
+          else
+            assign products_to_show = collections.all.products
+          endif
+        -%}
+
+        {%- for product in products_to_show limit: products_limit -%}
+          {%
+            render 'product-card',
+            product: product,
+            show_vendor: show_vendor,
+            show_reviews: show_reviews,
+            enable_quick_view: enable_quick_view,
+            enable_wishlist: enable_wishlist,
+            enable_compare: enable_compare,
+            enable_3d_hover: enable_3d_hover,
+            animation_delay: forloop.index0 | times: 100
+          %}
+        {%- else -%}
+          <div class="products-empty">
+            <div class="empty-state">
+              {% render 'icon', icon: 'package', size: 'large' %}
+              <h3>No products found</h3>
+              <p>Try adjusting your filters or browse our collections.</p>
+              <a href="{{ collections.all.url }}" class="button button--primary">View All Products</a>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <!-- Load More Button -->
+      {%- if section.settings.enable_load_more and collections[collection_handle].products.size > products_limit -%}
+        <div class="products-load-more">
+          <button class="load-more-btn button button--secondary" data-load-more>
+            <span class="load-more-text">Load More Products</span>
+            <span class="load-more-spinner loading-spinner" style="display: none;"></span>
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <!-- Section CTA -->
+    {%- if section.settings.cta_text != blank -%}
+      <div class="section-cta text-center animate-on-scroll" data-animation="fadeInUp" data-delay="600">
+        <a
+          href="{{ section.settings.cta_link | default: collections.all.url }}"
+          class="button button--{{ section.settings.cta_style }} button--large"
+        >
+          {%- if section.settings.cta_icon != blank -%}
+            {% render 'icon', icon: section.settings.cta_icon %}
+          {%- endif -%}
+          <span>{{ section.settings.cta_text }}</span>
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- Quick View Modal -->
+  {%- if enable_quick_view -%}
+    <div class="quick-view-modal" data-quick-view-modal>
+      <div class="quick-view-overlay" data-quick-view-close></div>
+      <div class="quick-view-content">
+        <button class="quick-view-close" data-quick-view-close>
+          {% render 'icon', icon: 'x' %}
+        </button>
+        <div class="quick-view-body" data-quick-view-body>
+          <!-- Quick view content will be loaded dynamically -->
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <!-- Compare Drawer -->
+  {%- if enable_compare -%}
+    <div class="compare-drawer" data-compare-drawer>
+      <div class="compare-header">
+        <h3>Compare Products</h3>
+        <button class="compare-close" data-compare-close>
+          {% render 'icon', icon: 'x' %}
+        </button>
+      </div>
+      <div class="compare-content" data-compare-content>
+        <div class="compare-empty">
+          <p>Add products to compare</p>
+        </div>
+      </div>
+      <div class="compare-actions">
+        <button class="compare-btn button button--primary" data-compare-view>Compare Selected</button>
+        <button class="compare-clear button button--ghost" data-compare-clear>Clear All</button>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <!-- Custom CSS Variables -->
+  <style>
+    #{{ section_id }} {
+      --products-per-row: {{ products_per_row }};
+      --products-gap: {{ section.settings.products_gap }}px;
+      --animation-duration: {{ section.settings.animation_duration }}ms;
+      --section-padding-top: {{ section.settings.padding_top }}px;
+      --section-padding-bottom: {{ section.settings.padding_bottom }}px;
+      padding-top: var(--section-padding-top);
+      padding-bottom: var(--section-padding-bottom);
+    }
+
+    #{{ section_id }} .products-grid {
+      grid-template-columns: repeat(var(--products-per-row), 1fr);
+      gap: var(--products-gap);
+    }
+
+    @media (max-width: 968px) {
+      #{{ section_id }} .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      #{{ section_id }} .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    {%- if section.settings.custom_css != blank -%}
+      {{ section.settings.custom_css }}
+    {%- endif -%}
+  </style>
+</section>
+
+<!-- Featured Products JavaScript -->
+<script>
+  class FeaturedProducts {
+    constructor(sectionId) {
+      this.section = document.getElementById(sectionId);
+      this.productsGrid = this.section.querySelector('[data-products-grid]');
+      this.filtersToggle = this.section.querySelector('[data-filters-toggle]');
+      this.filtersDropdown = this.section.querySelector('[data-filters-dropdown]');
+      this.sortSelect = this.section.querySelector('[data-sort-products]');
+      this.viewToggle = this.section.querySelectorAll('.view-btn');
+      this.loadMoreBtn = this.section.querySelector('[data-load-more]');
+      this.quickViewModal = document.querySelector('[data-quick-view-modal]');
+      this.compareDrawer = document.querySelector('[data-compare-drawer]');
+
+      this.filters = new Map();
+      this.currentSort = 'featured';
+      this.currentView = 'grid';
+      this.currentPage = 1;
+      this.isLoading = false;
+
+      this.init();
+    }
+
+    init() {
+      this.setupEventListeners();
+      this.initializeFilters();
+      this.setupIntersectionObserver();
+      this.initQuickView();
+      this.initCompare();
+      this.initWishlist();
+    }
+
+    setupEventListeners() {
+      // Filters toggle
+      this.filtersToggle?.addEventListener('click', () => {
+        this.toggleFilters();
+      });
+
+      // Filter options
+      this.section.addEventListener('change', (e) => {
+        if (e.target.matches('[data-filter]')) {
+          this.updateFilters();
+        }
+      });
+
+      // Price filter
+      this.section.querySelector('.apply-price-filter')?.addEventListener('click', () => {
+        this.applyPriceFilter();
+      });
+
+      // Sort products
+      this.sortSelect?.addEventListener('change', (e) => {
+        this.sortProducts(e.target.value);
+      });
+
+      // View toggle
+      this.viewToggle.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          this.changeView(btn.dataset.view);
+        });
+      });
+
+      // Load more
+      this.loadMoreBtn?.addEventListener('click', () => {
+        this.loadMoreProducts();
+      });
+
+      // Clear filters
+      this.section.querySelector('.clear-filters')?.addEventListener('click', () => {
+        this.clearFilters();
+      });
+
+      // Close filters on outside click
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.products-filters')) {
+          this.closeFilters();
+        }
+      });
+    }
+
+    toggleFilters() {
+      const isOpen = this.filtersDropdown.classList.contains('active');
+
+      if (isOpen) {
+        this.closeFilters();
+      } else {
+        this.openFilters();
+      }
+    }
+
+    openFilters() {
+      this.filtersDropdown.classList.add('active');
+      this.filtersToggle.classList.add('active');
+    }
+
+    closeFilters() {
+      this.filtersDropdown.classList.remove('active');
+      this.filtersToggle.classList.remove('active');
+    }
+
+    initializeFilters() {
+      // Generate dynamic filter options based on products
+      const products = Array.from(this.productsGrid.children);
+      const types = new Set();
+      const vendors = new Set();
+
+      products.forEach((productCard) => {
+        const productData = JSON.parse(productCard.dataset.product || '{}');
+        if (productData.product_type) types.add(productData.product_type);
+        if (productData.vendor) vendors.add(productData.vendor);
+      });
+
+      // Populate type filter
+      const typeFilter = this.section.querySelector('[data-filter-type="type"]');
+      if (typeFilter && types.size > 0) {
+        typeFilter.innerHTML = Array.from(types)
+          .map(
+            (type) => `
+            <label class="filter-option">
+              <input type="checkbox" value="${type}" data-filter="type">
+              <span class="filter-label">${type}</span>
+            </label>
+          `
+          )
+          .join('');
+      }
+
+      // Populate vendor filter
+      const vendorFilter = this.section.querySelector('[data-filter-type="vendor"]');
+      if (vendorFilter && vendors.size > 0) {
+        vendorFilter.innerHTML = Array.from(vendors)
+          .map(
+            (vendor) => `
+            <label class="filter-option">
+              <input type="checkbox" value="${vendor}" data-filter="vendor">
+              <span class="filter-label">${vendor}</span>
+            </label>
+          `
+          )
+          .join('');
+      }
+    }
+
+    updateFilters() {
+      // Collect active filters
+      this.filters.clear();
+
+      this.section.querySelectorAll('[data-filter]:checked').forEach((checkbox) => {
+        const filterType = checkbox.dataset.filter;
+        const value = checkbox.value;
+
+        if (!this.filters.has(filterType)) {
+          this.filters.set(filterType, []);
+        }
+        this.filters.get(filterType).push(value);
+      });
+
+      this.filterProducts();
+      this.updateFiltersCount();
+    }
+
+    applyPriceFilter() {
+      const minPrice = parseFloat(this.section.querySelector('[data-price="min"]').value) || 0;
+      const maxPrice = parseFloat(this.section.querySelector('[data-price="max"]').value) || Infinity;
+
+      this.filters.set('price', { min: minPrice, max: maxPrice });
+      this.filterProducts();
+    }
+
+    filterProducts() {
+      const products = Array.from(this.productsGrid.children);
+      let visibleCount = 0;
+
+      products.forEach((productCard) => {
+        const isVisible = this.matchesFilters(productCard);
+        productCard.style.display = isVisible ? 'block' : 'none';
+        if (isVisible) visibleCount++;
+      });
+
+      this.updateResultsCount(visibleCount);
+    }
+
+    matchesFilters(productCard) {
+      const productData = JSON.parse(productCard.dataset.product || '{}');
+
+      for (let [filterType, filterValue] of this.filters) {
+        if (!this.matchesFilter(productData, filterType, filterValue)) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    matchesFilter(productData, filterType, filterValue) {
+      switch (filterType) {
+        case 'price':
+          const price = productData.price / 100;
+          return price >= filterValue.min && price <= filterValue.max;
+
+        case 'type':
+          return filterValue.includes(productData.product_type);
+
+        case 'vendor':
+          return filterValue.includes(productData.vendor);
+
+        case 'availability':
+          if (filterValue.includes('in-stock') && !productData.available) return false;
+          if (filterValue.includes('on-sale') && productData.price >= productData.compare_at_price) return false;
+          return true;
+
+        default:
+          return true;
+      }
+    }
+
+    sortProducts(sortType) {
+      this.currentSort = sortType;
+      const products = Array.from(this.productsGrid.children);
+
+      products.sort((a, b) => {
+        const aData = JSON.parse(a.dataset.product || '{}');
+        const bData = JSON.parse(b.dataset.product || '{}');
+
+        switch (sortType) {
+          case 'alphabetical':
+            return aData.title.localeCompare(bData.title);
+          case 'alphabetical-reverse':
+            return bData.title.localeCompare(aData.title);
+          case 'price-low':
+            return aData.price - bData.price;
+          case 'price-high':
+            return bData.price - aData.price;
+          case 'newest':
+            return new Date(bData.created_at) - new Date(aData.created_at);
+          case 'oldest':
+            return new Date(aData.created_at) - new Date(bData.created_at);
+          default:
+            return 0;
+        }
+      });
+
+      // Re-append sorted products
+      products.forEach((product) => {
+        this.productsGrid.appendChild(product);
+      });
+    }
+
+    changeView(view) {
+      this.currentView = view;
+
+      // Update buttons
+      this.viewToggle.forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.view === view);
+      });
+
+      // Update grid classes
+      this.productsGrid.classList.toggle('products-grid--list', view === 'list');
+    }
+
+    async loadMoreProducts() {
+      if (this.isLoading) return;
+
+      this.isLoading = true;
+      this.loadMoreBtn.classList.add('loading');
+
+      try {
+        this.currentPage++;
+
+        // Simulate API call (replace with actual Shopify API call)
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+
+        // In real implementation, fetch more products and append to grid
+        console.log('Load more products - Page:', this.currentPage);
+      } catch (error) {
+        console.error('Error loading more products:', error);
+      } finally {
+        this.isLoading = false;
+        this.loadMoreBtn.classList.remove('loading');
+      }
+    }
+
+    clearFilters() {
+      // Reset all filter inputs
+      this.section.querySelectorAll('[data-filter]').forEach((input) => {
+        input.checked = false;
+      });
+
+      this.section.querySelectorAll('.price-input').forEach((input) => {
+        input.value = '';
+      });
+
+      this.filters.clear();
+      this.filterProducts();
+      this.updateFiltersCount();
+    }
+
+    updateFiltersCount() {
+      const count = this.filters.size;
+      const countElement = this.section.querySelector('[data-filters-count]');
+
+      if (countElement) {
+        countElement.textContent = count > 0 ? `(${count})` : '';
+        countElement.style.display = count > 0 ? 'inline' : 'none';
+      }
+    }
+
+    updateResultsCount(count) {
+      const countElement = this.section.querySelector('[data-results-count]');
+      if (countElement) {
+        countElement.textContent = count;
+      }
+    }
+
+    initQuickView() {
+      if (!this.quickViewModal) return;
+
+      // Quick view triggers
+      this.section.addEventListener('click', (e) => {
+        if (e.target.matches('[data-quick-view]') || e.target.closest('[data-quick-view]')) {
+          e.preventDefault();
+          const trigger = e.target.matches('[data-quick-view]') ? e.target : e.target.closest('[data-quick-view]');
+          this.openQuickView(trigger.dataset.productHandle);
+        }
+      });
+
+      // Close quick view
+      this.quickViewModal.addEventListener('click', (e) => {
+        if (e.target.matches('[data-quick-view-close]') || e.target.closest('[data-quick-view-close]')) {
+          this.closeQuickView();
+        }
+      });
+    }
+
+    async openQuickView(productHandle) {
+      this.quickViewModal.classList.add('active');
+      document.body.classList.add('quick-view-open');
+
+      try {
+        const response = await fetch(`/products/${productHandle}.js`);
+        const product = await response.json();
+
+        this.renderQuickView(product);
+      } catch (error) {
+        console.error('Error loading quick view:', error);
+        this.closeQuickView();
+      }
+    }
+
+    closeQuickView() {
+      this.quickViewModal.classList.remove('active');
+      document.body.classList.remove('quick-view-open');
+    }
+
+    renderQuickView(product) {
+      const quickViewBody = this.quickViewModal.querySelector('[data-quick-view-body]');
+
+      quickViewBody.innerHTML = `
+          <div class="quick-view-product">
+            <div class="quick-view-images">
+              <img src="${product.featured_image}" alt="${product.title}" loading="lazy">
+            </div>
+            <div class="quick-view-details">
+              <h2 class="quick-view-title">${product.title}</h2>
+              <div class="quick-view-price">
+                <span class="price">${this.formatMoney(product.price)}</span>
+                ${
+                  product.compare_at_price
+                    ? `<span class="price--compare">${this.formatMoney(product.compare_at_price)}</span>`
+                    : ''
+                }
+              </div>
+              <div class="quick-view-description">
+                ${product.description}
+              </div>
+              <form class="quick-view-form" data-product-form>
+                <input type="hidden" name="id" value="${product.variants[0].id}">
+                <button type="submit" class="button button--primary button--full-width">
+                  Add to Cart
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+    }
+
+    initCompare() {
+      if (!this.compareDrawer) return;
+
+      this.compareProducts = new Set();
+
+      // Compare triggers
+      this.section.addEventListener('click', (e) => {
+        if (e.target.matches('[data-compare-product]') || e.target.closest('[data-compare-product]')) {
+          e.preventDefault();
+          const trigger = e.target.matches('[data-compare-product]')
+            ? e.target
+            : e.target.closest('[data-compare-product]');
+          this.toggleCompare(trigger.dataset.productId);
+        }
+      });
+
+      // Compare drawer actions
+      this.compareDrawer.addEventListener('click', (e) => {
+        if (e.target.matches('[data-compare-close]')) {
+          this.closeCompare();
+        } else if (e.target.matches('[data-compare-clear]')) {
+          this.clearCompare();
+        }
+      });
+    }
+
+    toggleCompare(productId) {
+      if (this.compareProducts.has(productId)) {
+        this.compareProducts.delete(productId);
+      } else {
+        if (this.compareProducts.size >= 4) {
+          alert('You can compare up to 4 products at a time.');
+          return;
+        }
+        this.compareProducts.add(productId);
+      }
+
+      this.updateCompareUI();
+    }
+
+    updateCompareUI() {
+      // Update compare buttons
+      this.section.querySelectorAll('[data-compare-product]').forEach((btn) => {
+        const productId = btn.dataset.productId;
+        btn.classList.toggle('active', this.compareProducts.has(productId));
+      });
+
+      // Update compare drawer
+      if (this.compareProducts.size > 0) {
+        this.compareDrawer.classList.add('active');
+      }
+    }
+
+    closeCompare() {
+      this.compareDrawer.classList.remove('active');
+    }
+
+    clearCompare() {
+      this.compareProducts.clear();
+      this.updateCompareUI();
+      this.closeCompare();
+    }
+
+    initWishlist() {
+      // Wishlist functionality
+      this.section.addEventListener('click', (e) => {
+        if (e.target.matches('[data-wishlist-toggle]') || e.target.closest('[data-wishlist-toggle]')) {
+          e.preventDefault();
+          const trigger = e.target.matches('[data-wishlist-toggle]')
+            ? e.target
+            : e.target.closest('[data-wishlist-toggle]');
+          this.toggleWishlist(trigger.dataset.productId);
+        }
+      });
+    }
+
+    toggleWishlist(productId) {
+      const wishlistItems = JSON.parse(localStorage.getItem('wishlist') || '[]');
+      const index = wishlistItems.indexOf(productId);
+
+      if (index > -1) {
+        wishlistItems.splice(index, 1);
+      } else {
+        wishlistItems.push(productId);
+      }
+
+      localStorage.setItem('wishlist', JSON.stringify(wishlistItems));
+      this.updateWishlistUI();
+    }
+
+    updateWishlistUI() {
+      const wishlistItems = JSON.parse(localStorage.getItem('wishlist') || '[]');
+
+      this.section.querySelectorAll('[data-wishlist-toggle]').forEach((btn) => {
+        const productId = btn.dataset.productId;
+        btn.classList.toggle('active', wishlistItems.includes(productId));
+      });
+    }
+
+    setupIntersectionObserver() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('animate');
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      this.section.querySelectorAll('.animate-on-scroll').forEach((el) => {
+        observer.observe(el);
+      });
+    }
+
+    formatMoney(amount) {
+      return `$${(amount / 100).toFixed(2)}`;
+    }
+  }
+
+  // Initialize Featured Products
+  document.addEventListener('DOMContentLoaded', () => {
+    const featuredProductsSections = document.querySelectorAll('[data-section-type="featured-products"]');
+    featuredProductsSections.forEach((section) => {
+      new FeaturedProducts(section.id);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Featured Products",
+  "tag": "section",
+  "class": "shopify-section-featured-products",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Collection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Leave empty to show all products"
+    },
+    {
+      "type": "range",
+      "id": "products_limit",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "label": "Number of products to show",
+      "default": 8
+    },
+    {
+      "type": "select",
+      "id": "products_per_row",
+      "label": "Products per row",
+      "options": [
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "5",
+          "label": "5"
+        }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "range",
+      "id": "products_gap",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Gap between products",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge text",
+      "default": "Featured"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured Products"
+    },
+    {
+      "type": "text",
+      "id": "highlight_word",
+      "label": "Highlight word",
+      "info": "Word from heading to highlight with accent color"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Discover our handpicked selection of premium products</p>"
+    },
+    {
+      "type": "header",
+      "content": "Functionality"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable product filtering",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable product sorting",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_quick_view",
+      "label": "Enable quick view",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_3d_hover",
+      "label": "Enable 3D hover effects",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_load_more",
+      "label": "Enable load more button",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Product Card Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show product vendor",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reviews",
+      "label": "Show product reviews",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_wishlist",
+      "label": "Enable wishlist",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_compare",
+      "label": "Enable product compare",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
+      "type": "select",
+      "id": "animation_style",
+      "label": "Animation style",
+      "options": [
+        {
+          "value": "fadeInUp",
+          "label": "Fade In Up"
+        },
+        {
+          "value": "fadeInDown",
+          "label": "Fade In Down"
+        },
+        {
+          "value": "fadeInLeft",
+          "label": "Fade In Left"
+        },
+        {
+          "value": "fadeInRight",
+          "label": "Fade In Right"
+        },
+        {
+          "value": "zoomIn",
+          "label": "Zoom In"
+        },
+        {
+          "value": "bounceIn",
+          "label": "Bounce In"
+        }
+      ],
+      "default": "fadeInUp"
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "min": 300,
+      "max": 1500,
+      "step": 100,
+      "unit": "ms",
+      "label": "Animation duration",
+      "default": 600
+    },
+    {
+      "type": "header",
+      "content": "Background"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_background",
+      "label": "Enable background",
+      "default": false
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "color",
+      "id": "background_overlay_color",
+      "label": "Background overlay color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "background_overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Background overlay opacity",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Call to Action"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Call to action text",
+      "default": "View All Products"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Call to action link"
+    },
+    {
+      "type": "select",
+      "id": "cta_style",
+      "label": "Call to action style",
+      "options": [
+        {
+          "value": "primary",
+          "label": "Primary"
+        },
+        {
+          "value": "secondary",
+          "label": "Secondary"
+        },
+        {
+          "value": "ghost",
+          "label": "Ghost"
+        }
+      ],
+      "default": "primary"
+    },
+    {
+      "type": "text",
+      "id": "cta_icon",
+      "label": "Call to action icon",
+      "info": "Icon name (e.g., arrow-right, external-link)"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "Custom CSS"
+    },
+    {
+      "type": "textarea",
+      "id": "custom_css",
+      "label": "Custom CSS",
+      "info": "Add custom CSS for this section"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Products",
+      "settings": {
+        "heading": "Featured Products",
+        "badge_text": "Popular",
+        "products_per_row": "4",
+        "products_limit": 8,
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "enable_quick_view": true,
+        "show_vendor": true,
+        "show_reviews": true,
+        "cta_text": "View All Products"
+      }
+    }
+  ]
+}
+{% endschema %}

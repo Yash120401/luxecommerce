@@ -1,0 +1,309 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}" dir="{{ settings.text_direction }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_accent }}">
+
+    {%- if canonical_url != blank -%}
+      <link rel="canonical" href="{{ canonical_url }}">
+    {%- endif -%}
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+      <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render 'meta-tags' %}
+
+    <!-- Premium Theme Styles -->
+    {{ 'animations.css' | asset_url | stylesheet_tag }}
+    {{ 'styles.css' | asset_url | stylesheet_tag }}
+
+    <!-- Premium Theme Variables -->
+    <style>
+      :root {
+        --color-primary: {{ settings.color_primary }};
+        --color-secondary: {{ settings.color_secondary }};
+        --color-accent: {{ settings.color_accent }};
+        --color-gold: {{ settings.color_gold }};
+        --color-background: {{ settings.color_background }};
+        --color-text: {{ settings.color_text }};
+        --color-text-light: {{ settings.color_text_light }};
+
+        --font-heading: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+        --font-body: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+
+        --font-heading-weight: {{ settings.type_header_font.weight }};
+        --font-body-weight: {{ settings.type_body_font.weight }};
+
+        --border-radius: {{ settings.border_radius }}px;
+        --border-radius-large: {{ settings.border_radius | times: 2 }}px;
+
+        --animation-duration: {{ settings.animation_duration }}ms;
+        --animation-easing: cubic-bezier(0.4, 0, 0.2, 1);
+
+        --shadow-small: 0 2px 4px rgba(0, 0, 0, 0.1);
+        --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.15);
+        --shadow-large: 0 8px 24px rgba(0, 0, 0, 0.2);
+        --shadow-premium: 0 16px 40px rgba(0, 0, 0, 0.12);
+      }
+
+      /* Preloader Styles */
+      .preloader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.6s ease, visibility 0.6s ease;
+      }
+
+      .preloader.hide {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .preloader-content {
+        text-align: center;
+        color: white;
+      }
+
+      .preloader-logo {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+        animation: pulse 2s infinite;
+      }
+
+      .preloader-spinner {
+        width: 50px;
+        height: 50px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top: 3px solid var(--color-accent);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+
+    {{ content_for_header }}
+
+    {%- liquid
+      assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
+      assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
+      assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
+    %}
+
+    {% style %}
+      {{ settings.type_body_font | font_face: font_display: 'swap' }}
+      {{ body_font_italic | font_face: font_display: 'swap' }}
+      {{ body_font_bold | font_face: font_display: 'swap' }}
+      {{ body_font_bold_italic | font_face: font_display: 'swap' }}
+      {{ settings.type_header_font | font_face: font_display: 'swap' }}
+    {% endstyle %}
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": {{ shop.name | json }},
+        "url": {{ shop.url | json }},
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "{{ routes.search_url }}?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+  </head>
+
+  <body class="gradient template-{{ template | replace: '.', ' ' | truncatewords: 1, '' | handle }}{% if settings.animations_enabled %} animations-enabled{% endif %}">
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+      <div class="preloader-content">
+        <div class="preloader-logo">{{ shop.name }}</div>
+        <div class="preloader-spinner"></div>
+      </div>
+    </div>
+
+    <!-- Skip to content link -->
+    <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+      {{ 'accessibility.skip_to_text' | t }}
+    </a>
+
+    <!-- Page wrapper for smooth transitions -->
+    <div id="PageWrapper" class="page-wrapper">
+      {%- sections 'header-group' -%}
+
+      <!-- Main content wrapper -->
+      <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
+        <!-- Breadcrumb -->
+        {%- unless template == 'index' -%}
+          {% render 'breadcrumb' %}
+        {%- endunless -%}
+
+        <!-- Page content with fade-in animation -->
+        <div class="page-content animate-on-scroll" data-animation="fadeInUp">
+          {{ content_for_layout }}
+        </div>
+      </main>
+
+      {%- sections 'footer-group' -%}
+    </div>
+
+    <!-- Back to top button -->
+    <button id="back-to-top" class="back-to-top" aria-label="{{ 'general.accessibility.scroll_to_top' | t }}">
+      {% render 'icon', icon: 'arrow-up' %}
+    </button>
+
+    <!-- Cookie consent banner -->
+    {%- if settings.show_cookie_banner -%}
+      <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-banner__content">
+          <p>
+            {{
+              settings.cookie_banner_text
+              | default: 'We use cookies to enhance your browsing experience and analyze our traffic.'
+            }}
+          </p>
+          <button class="cookie-banner__accept button button--primary">
+            {{ settings.cookie_banner_accept_text | default: 'Accept' }}
+          </button>
+          <button class="cookie-banner__decline button button--secondary">
+            {{ settings.cookie_banner_decline_text | default: 'Decline' }}
+          </button>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <!-- WhatsApp Integration -->
+    {%- if settings.whatsapp_enabled and settings.whatsapp_number != blank -%}
+      <div class="whatsapp-widget">
+        <a
+          href="https://wa.me/{{ settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' }}?text={{ settings.whatsapp_message | url_encode }}"
+          target="_blank"
+          class="whatsapp-button"
+          aria-label="Contact us on WhatsApp"
+        >
+          {% render 'icon', icon: 'whatsapp' %}
+        </a>
+      </div>
+    {%- endif -%}
+
+    <!-- Live Chat Widget (if enabled) -->
+    {%- if settings.live_chat_enabled -%}
+      <div id="live-chat-widget" class="live-chat-widget">
+        <div class="live-chat-trigger">
+          {% render 'icon', icon: 'message-circle' %}
+          <span class="live-chat-count" id="chat-notification">1</span>
+        </div>
+        <div class="live-chat-window" id="chat-window">
+          <div class="live-chat-header">
+            <h4>{{ settings.live_chat_title | default: 'Live Chat' }}</h4>
+            <button class="live-chat-close">×</button>
+          </div>
+          <div class="live-chat-body">
+            <div class="chat-message bot-message">
+              <p>{{ settings.live_chat_greeting | default: 'Hello! How can we help you today?' }}</p>
+            </div>
+          </div>
+          <div class="live-chat-input">
+            <input type="text" placeholder="Type a message..." id="chat-input">
+            <button id="send-message">Send</button>
+          </div>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <!-- Theme JavaScript -->
+    <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'premium-features.js' | asset_url }}" defer="defer"></script>
+
+    <!-- Advanced Analytics Integration -->
+    {%- if settings.enable_advanced_analytics -%}
+      <script>
+        // Enhanced ecommerce tracking
+        window.shopifyAnalytics = window.shopifyAnalytics || {};
+        window.shopifyAnalytics.meta = window.shopifyAnalytics.meta || {};
+        window.shopifyAnalytics.meta.currency = '{{ shop.currency }}';
+
+        // Custom events for premium features
+        document.addEventListener('DOMContentLoaded', function () {
+          // Track premium interactions
+          document.querySelectorAll('.premium-feature').forEach(function (element) {
+            element.addEventListener('click', function () {
+              if (typeof gtag !== 'undefined') {
+                gtag('event', 'premium_feature_interaction', {
+                  feature_type: element.dataset.feature || 'unknown',
+                  event_category: 'engagement',
+                  event_label: 'premium_theme',
+                });
+              }
+            });
+          });
+        });
+      </script>
+    {%- endif -%}
+
+    <!-- Performance optimization script -->
+    <script>
+      // Preload critical resources
+      const criticalResources = [
+        '{{ 'styles.css' | asset_url }}',
+        '{{ 'theme.js' | asset_url }}'
+      ];
+
+      criticalResources.forEach(function(resource) {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.href = resource;
+        link.as = resource.endsWith('.css') ? 'style' : 'script';
+        document.head.appendChild(link);
+      });
+
+      // Remove preloader when page is loaded
+      window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        if (preloader) {
+          setTimeout(function() {
+            preloader.classList.add('hide');
+            setTimeout(function() {
+              preloader.remove();
+            }, 600);
+          }, 500);
+        }
+      });
+    </script>
+  </body>
+</html>

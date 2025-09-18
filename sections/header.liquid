@@ -1,0 +1,883 @@
+<!-- ================================================== -->
+<!-- LuxeCommerce Premium Header Section -->
+<!-- Advanced Navigation with Mega Menu & Animations -->
+<!-- ================================================== -->
+
+{%- liquid
+assign menu = section.settings.menu
+assign logo_width = section.settings.logo_width
+assign enable_sticky = section.settings.enable_sticky_header
+assign header_style = section.settings.header_style
+assign show_search = section.settings.show_search_bar
+assign show_wishlist = section.settings.show_wishlist
+assign show_compare = section.settings.show_compare
+assign announcement_text = section.settings.announcement_text
+-%}
+
+<!-- Announcement Bar -->
+{%- if announcement_text != blank -%}
+<div class="announcement-bar" id="announcement-bar">
+    <div class="container">
+        <div class="announcement-content">
+            <div class="announcement-text animate-on-scroll" data-animation="fadeInDown">
+                {% render 'icon', icon: 'megaphone' %}
+                <span>{{ announcement_text }}</span>
+            </div>
+            {%- if section.settings.announcement_link != blank -%}
+            <a href="{{ section.settings.announcement_link }}"
+                class="announcement-cta button button--small button--ghost">
+                {{ section.settings.announcement_cta_text | default: 'Shop Now' }}
+            </a>
+            {%- endif -%}
+            <button class="announcement-close" aria-label="Close announcement" data-close-announcement>
+                {% render 'icon', icon: 'x' %}
+            </button>
+        </div>
+    </div>
+</div>
+{%- endif -%}
+
+<!-- Main Header -->
+<header class="header header--{{ header_style }}{% if enable_sticky %} header--sticky{% endif %}"
+    id="shopify-section-header" data-section-type="header">
+
+    <!-- Top Header (Contact Info, Currency, Language) -->
+    {%- if section.settings.show_top_header -%}
+    <div class="header-top">
+        <div class="container">
+            <div class="header-top__content">
+                <!-- Left Side - Contact Info -->
+                <div class="header-top__left">
+                    {%- if section.settings.header_phone != blank -%}
+                    <a href="tel:{{ section.settings.header_phone }}" class="header-contact">
+                        {% render 'icon', icon: 'phone' %}
+                        <span>{{ section.settings.header_phone }}</span>
+                    </a>
+                    {%- endif -%}
+                    {%- if section.settings.header_email != blank -%}
+                    <a href="mailto:{{ section.settings.header_email }}" class="header-contact">
+                        {% render 'icon', icon: 'mail' %}
+                        <span>{{ section.settings.header_email }}</span>
+                    </a>
+                    {%- endif -%}
+                </div>
+
+                <!-- Right Side - Currency, Language, Account -->
+                <div class="header-top__right">
+                    <!-- Currency Selector -->
+                    {%- if section.settings.show_currency_selector -%}
+                    <div class="currency-selector">
+                        {% render 'currency-selector' %}
+                    </div>
+                    {%- endif -%}
+
+                    <!-- Language Selector -->
+                    {%- if section.settings.show_language_selector -%}
+                    <div class="language-selector">
+                        {% render 'language-selector' %}
+                    </div>
+                    {%- endif -%}
+
+                    <!-- Account Link -->
+                    <a href="{{ routes.account_url }}" class="header-account">
+                        {% render 'icon', icon: 'user' %}
+                        <span>
+                            {%- if customer -%}
+                            {{ 'customer.account.title' | t }}
+                            {%- else -%}
+                            {{ 'customer.log_in' | t }}
+                            {%- endif -%}
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {%- endif -%}
+
+    <!-- Main Header Content -->
+    <div class="header-main">
+        <div class="container">
+            <div class="header-content">
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" aria-label="{{ 'general.accessibility.menu' | t }}"
+                    data-mobile-menu-toggle>
+                    <span class="hamburger">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </span>
+                </button>
+
+                <!-- Logo -->
+                <div class="header-logo animate-on-scroll" data-animation="fadeInLeft">
+                    <a href="{{ routes.root_url }}" class="logo-link">
+                        {%- if section.settings.logo != blank -%}
+                        {%- liquid
+                        assign logo_alt = section.settings.logo.alt | default: shop.name | escape
+                        assign logo_height = logo_width | divided_by: section.settings.logo.aspect_ratio
+                        -%}
+                        <img class="logo-image" src="{{ section.settings.logo | image_url: width: logo_width }}"
+                            alt="{{ logo_alt }}" width="{{ logo_width }}" height="{{ logo_height }}" loading="eager">
+
+                        {%- if section.settings.logo_mobile != blank -%}
+                        <img class="logo-image logo-image--mobile"
+                            src="{{ section.settings.logo_mobile | image_url: width: 120 }}" alt="{{ logo_alt }}"
+                            width="120" loading="eager">
+                        {%- endif -%}
+                        {%- else -%}
+                        <span class="logo-text">{{ shop.name }}</span>
+                        {%- endif -%}
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="header-nav desktop-nav animate-on-scroll" data-animation="fadeInUp"
+                    aria-label="{{ 'general.accessibility.nav_main' | t }}">
+                    {%- if linklists[menu].links != blank -%}
+                    <ul class="nav-list" role="menubar">
+                        {%- for link in linklists[menu].links -%}
+                        <li class="nav-item{% if link.links != blank %} nav-item--has-dropdown{% endif %}" role="none">
+                            {%- if link.links != blank -%}
+                            <!-- Mega Menu Item -->
+                            <button class="nav-link nav-link--dropdown" role="menuitem" aria-haspopup="true"
+                                aria-expanded="false" data-nav-dropdown-toggle>
+                                {{ link.title }}
+                                {% render 'icon', icon: 'chevron-down', class: 'nav-dropdown-icon' %}
+                            </button>
+
+                            <!-- Mega Menu Dropdown -->
+                            <div class="nav-dropdown mega-menu" data-nav-dropdown>
+                                <div class="mega-menu-content">
+                                    <div class="mega-menu-columns">
+                                        {%- liquid
+                                        assign column_count = link.links.size
+                                        if column_count > 4
+                                        assign column_count = 4
+                                        endif
+                                        -%}
+
+                                        {%- for childlink in link.links limit: 4 -%}
+                                        <div class="mega-menu-column">
+                                            <h4 class="mega-menu-title">
+                                                <a href="{{ childlink.url }}">{{ childlink.title }}</a>
+                                            </h4>
+
+                                            {%- if childlink.links != blank -%}
+                                            <ul class="mega-menu-links">
+                                                {%- for grandchildlink in childlink.links limit: 8 -%}
+                                                <li>
+                                                    <a href="{{ grandchildlink.url }}"
+                                                        class="mega-menu-link{% if grandchildlink.current %} mega-menu-link--active{% endif %}">
+                                                        {{ grandchildlink.title }}
+                                                    </a>
+                                                </li>
+                                                {%- endfor -%}
+                                            </ul>
+                                            {%- endif -%}
+                                        </div>
+                                        {%- endfor -%}
+
+                                        <!-- Featured Product in Mega Menu -->
+                                        {%- if section.settings.mega_menu_featured_product != blank -%}
+                                        <div class="mega-menu-featured">
+                                            {%- assign featured_product =
+                                            all_products[section.settings.mega_menu_featured_product] -%}
+                                            {%- if featured_product != blank -%}
+                                            <div class="mega-menu-product">
+                                                <a href="{{ featured_product.url }}">
+                                                    <div class="mega-menu-product-image">
+                                                        <img src="{{ featured_product.featured_image | image_url: width: 200 }}"
+                                                            alt="{{ featured_product.title }}" loading="lazy">
+                                                    </div>
+                                                    <div class="mega-menu-product-info">
+                                                        <h5>{{ featured_product.title }}</h5>
+                                                        <p class="mega-menu-product-price">
+                                                            {{ featured_product.price | money }}
+                                                        </p>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                            {%- endif -%}
+                                        </div>
+                                        {%- endif -%}
+                                    </div>
+                                </div>
+                            </div>
+                            {%- else -%}
+                            <!-- Regular Nav Link -->
+                            <a href="{{ link.url }}" class="nav-link{% if link.current %} nav-link--active{% endif %}"
+                                role="menuitem" {% if link.current %}aria-current="page" {% endif %}>
+                                {{ link.title }}
+                            </a>
+                            {%- endif -%}
+                        </li>
+                        {%- endfor -%}
+                    </ul>
+                    {%- endif -%}
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="header-actions animate-on-scroll" data-animation="fadeInRight">
+
+                    <!-- Search -->
+                    {%- if show_search -%}
+                    <div class="header-search" data-search>
+                        <button class="search-toggle" aria-label="{{ 'general.search.search' | t }}" data-search-toggle>
+                            {% render 'icon', icon: 'search' %}
+                        </button>
+
+                        <!-- Search Dropdown -->
+                        <div class="search-dropdown" data-search-dropdown>
+                            <form action="{{ routes.search_url }}" method="get" class="search-form" role="search">
+                                <div class="search-input-wrapper">
+                                    <input type="search" name="q" class="search-input"
+                                        placeholder="{{ 'general.search.placeholder' | t }}"
+                                        value="{{ search.terms | escape }}" autocomplete="off" data-search-input>
+                                    <button type="submit" class="search-submit"
+                                        aria-label="{{ 'general.search.submit' | t }}">
+                                        {% render 'icon', icon: 'search' %}
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Search Results -->
+                            <div class="search-results" data-search-results>
+                                <!-- Dynamic search results will be populated here -->
+                            </div>
+                        </div>
+
+                        <!-- Search Overlay -->
+                        <div class="search-overlay" data-search-overlay></div>
+                    </div>
+                    {%- endif -%}
+
+                    <!-- Wishlist -->
+                    {%- if show_wishlist -%}
+                    <a href="{{ routes.collections_url }}/wishlist" class="header-wishlist"
+                        aria-label="{{ 'customer.wishlist.title' | t }}">
+                        {% render 'icon', icon: 'heart' %}
+                        <span class="wishlist-count" data-wishlist-count>0</span>
+                    </a>
+                    {%- endif -%}
+
+                    <!-- Compare -->
+                    {%- if show_compare -%}
+                    <button class="header-compare" aria-label="Compare products" data-compare-toggle>
+                        {% render 'icon', icon: 'git-compare' %}
+                        <span class="compare-count" data-compare-count>0</span>
+                    </button>
+                    {%- endif -%}
+
+                    <!-- Dark Mode Toggle -->
+                    {%- if settings.enable_dark_mode -%}
+                    <button class="dark-mode-toggle" aria-label="Toggle dark mode" data-dark-mode-toggle>
+                        <span class="dark-mode-icon dark-mode-icon--sun">
+                            {% render 'icon', icon: 'sun' %}
+                        </span>
+                        <span class="dark-mode-icon dark-mode-icon--moon">
+                            {% render 'icon', icon: 'moon' %}
+                        </span>
+                    </button>
+                    {%- endif -%}
+
+                    <!-- Cart -->
+                    <div class="header-cart">
+                        <button class="cart-toggle" aria-label="{{ 'sections.header.cart' | t }}" data-cart-trigger>
+                            {% render 'icon', icon: 'shopping-bag' %}
+                            <span class="cart-count" data-cart-count>{{ cart.item_count }}</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" data-mobile-nav>
+        <div class="mobile-nav-header">
+            <div class="mobile-nav-logo">
+                {%- if section.settings.logo != blank -%}
+                <img src="{{ section.settings.logo | image_url: width: 120 }}" alt="{{ shop.name }}" loading="eager">
+                {%- else -%}
+                <span>{{ shop.name }}</span>
+                {%- endif -%}
+            </div>
+            <button class="mobile-nav-close" data-mobile-menu-close>
+                {% render 'icon', icon: 'x' %}
+            </button>
+        </div>
+
+        <div class="mobile-nav-content">
+            <!-- Mobile Search -->
+            {%- if show_search -%}
+            <div class="mobile-search">
+                <form action="{{ routes.search_url }}" method="get" class="mobile-search-form">
+                    <input type="search" name="q" class="mobile-search-input"
+                        placeholder="{{ 'general.search.placeholder' | t }}" value="{{ search.terms | escape }}">
+                    <button type="submit" class="mobile-search-submit">
+                        {% render 'icon', icon: 'search' %}
+                    </button>
+                </form>
+            </div>
+            {%- endif -%}
+
+            <!-- Mobile Menu Links -->
+            {%- if linklists[menu].links != blank -%}
+            <nav class="mobile-nav-menu" aria-label="Mobile navigation">
+                <ul class="mobile-nav-list">
+                    {%- for link in linklists[menu].links -%}
+                    <li class="mobile-nav-item">
+                        {%- if link.links != blank -%}
+                        <div class="mobile-nav-accordion">
+                            <button class="mobile-nav-link mobile-nav-link--accordion" data-mobile-accordion-toggle>
+                                {{ link.title }}
+                                {% render 'icon', icon: 'chevron-down', class: 'mobile-accordion-icon' %}
+                            </button>
+                            <div class="mobile-nav-submenu" data-mobile-accordion-content>
+                                <ul>
+                                    {%- for childlink in link.links -%}
+                                    <li>
+                                        {%- if childlink.links != blank -%}
+                                        <div class="mobile-nav-accordion mobile-nav-accordion--nested">
+                                            <button class="mobile-nav-link mobile-nav-link--nested"
+                                                data-mobile-accordion-toggle>
+                                                {{ childlink.title }}
+                                                {% render 'icon', icon: 'chevron-down', class: 'mobile-accordion-icon'
+                                                %}
+                                            </button>
+                                            <div class="mobile-nav-submenu" data-mobile-accordion-content>
+                                                <ul>
+                                                    {%- for grandchildlink in childlink.links -%}
+                                                    <li>
+                                                        <a href="{{ grandchildlink.url }}"
+                                                            class="mobile-nav-link mobile-nav-link--child">
+                                                            {{ grandchildlink.title }}
+                                                        </a>
+                                                    </li>
+                                                    {%- endfor -%}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        {%- else -%}
+                                        <a href="{{ childlink.url }}" class="mobile-nav-link mobile-nav-link--child">
+                                            {{ childlink.title }}
+                                        </a>
+                                        {%- endif -%}
+                                    </li>
+                                    {%- endfor -%}
+                                </ul>
+                            </div>
+                        </div>
+                        {%- else -%}
+                        <a href="{{ link.url }}"
+                            class="mobile-nav-link{% if link.current %} mobile-nav-link--active{% endif %}">
+                            {{ link.title }}
+                        </a>
+                        {%- endif -%}
+                    </li>
+                    {%- endfor -%}
+                </ul>
+            </nav>
+            {%- endif -%}
+
+            <!-- Mobile Actions -->
+            <div class="mobile-nav-actions">
+                <a href="{{ routes.account_url }}" class="mobile-nav-action">
+                    {% render 'icon', icon: 'user' %}
+                    <span>
+                        {%- if customer -%}
+                        {{ 'customer.account.title' | t }}
+                        {%- else -%}
+                        {{ 'customer.log_in' | t }}
+                        {%- endif -%}
+                    </span>
+                </a>
+
+                {%- if show_wishlist -%}
+                <a href="{{ routes.collections_url }}/wishlist" class="mobile-nav-action">
+                    {% render 'icon', icon: 'heart' %}
+                    <span>{{ 'customer.wishlist.title' | t }}</span>
+                </a>
+                {%- endif -%}
+
+                <div class="mobile-nav-social">
+                    {%- if section.settings.social_facebook_link != blank -%}
+                    <a href="{{ section.settings.social_facebook_link }}" target="_blank" rel="noopener">
+                        {% render 'icon', icon: 'facebook' %}
+                    </a>
+                    {%- endif -%}
+                    {%- if section.settings.social_instagram_link != blank -%}
+                    <a href="{{ section.settings.social_instagram_link }}" target="_blank" rel="noopener">
+                        {% render 'icon', icon: 'instagram' %}
+                    </a>
+                    {%- endif -%}
+                    {%- if section.settings.social_twitter_link != blank -%}
+                    <a href="{{ section.settings.social_twitter_link }}" target="_blank" rel="noopener">
+                        {% render 'icon', icon: 'twitter' %}
+                    </a>
+                    {%- endif -%}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Overlay -->
+    <div class="mobile-nav-overlay" data-mobile-nav-overlay></div>
+</header>
+
+<!-- Header JavaScript -->
+<script>
+    class PremiumHeader {
+        constructor() {
+            this.header = document.querySelector('.header');
+            this.mobileToggle = document.querySelector('[data-mobile-menu-toggle]');
+            this.mobileNav = document.querySelector('[data-mobile-nav]');
+            this.mobileClose = document.querySelector('[data-mobile-menu-close]');
+            this.mobileOverlay = document.querySelector('[data-mobile-nav-overlay]');
+            this.searchToggle = document.querySelector('[data-search-toggle]');
+            this.searchDropdown = document.querySelector('[data-search-dropdown]');
+            this.searchOverlay = document.querySelector('[data-search-overlay]');
+            this.announcementClose = document.querySelector('[data-close-announcement]');
+
+            this.init();
+        }
+
+        init() {
+            this.setupStickyHeader();
+            this.setupMobileMenu();
+            this.setupSearch();
+            this.setupMegaMenu();
+            this.setupAnnouncement();
+            this.setupScrollAnimations();
+        }
+
+        setupStickyHeader() {
+            if (!this.header.classList.contains('header--sticky')) return;
+
+            let lastScrollY = window.scrollY;
+
+            window.addEventListener('scroll', () => {
+                const currentScrollY = window.scrollY;
+
+                if (currentScrollY > 100) {
+                    this.header.classList.add('header--scrolled');
+
+                    // Hide/show header based on scroll direction
+                    if (currentScrollY > lastScrollY && currentScrollY > 300) {
+                        this.header.classList.add('header--hidden');
+                    } else {
+                        this.header.classList.remove('header--hidden');
+                    }
+                } else {
+                    this.header.classList.remove('header--scrolled');
+                }
+
+                lastScrollY = currentScrollY;
+            });
+        }
+
+        setupMobileMenu() {
+            // Toggle mobile menu
+            this.mobileToggle?.addEventListener('click', () => {
+                this.openMobileMenu();
+            });
+
+            this.mobileClose?.addEventListener('click', () => {
+                this.closeMobileMenu();
+            });
+
+            this.mobileOverlay?.addEventListener('click', () => {
+                this.closeMobileMenu();
+            });
+
+            // Mobile accordion
+            document.querySelectorAll('[data-mobile-accordion-toggle]').forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const content = toggle.nextElementSibling;
+                    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+
+                    toggle.setAttribute('aria-expanded', !isOpen);
+                    toggle.classList.toggle('active');
+                    content.style.maxHeight = isOpen ? '0' : content.scrollHeight + 'px';
+                });
+            });
+        }
+
+        openMobileMenu() {
+            this.mobileNav.classList.add('active');
+            this.mobileOverlay.classList.add('active');
+            document.body.classList.add('mobile-menu-open');
+            this.mobileToggle.setAttribute('aria-expanded', 'true');
+        }
+
+        closeMobileMenu() {
+            this.mobileNav.classList.remove('active');
+            this.mobileOverlay.classList.remove('active');
+            document.body.classList.remove('mobile-menu-open');
+            this.mobileToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        setupSearch() {
+            this.searchToggle?.addEventListener('click', () => {
+                this.toggleSearch();
+            });
+
+            this.searchOverlay?.addEventListener('click', () => {
+                this.closeSearch();
+            });
+
+            // Close search on escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    this.closeSearch();
+                }
+            });
+        }
+
+        toggleSearch() {
+            const isOpen = this.searchDropdown.classList.contains('active');
+
+            if (isOpen) {
+                this.closeSearch();
+            } else {
+                this.openSearch();
+            }
+        }
+
+        openSearch() {
+            this.searchDropdown.classList.add('active');
+            this.searchOverlay.classList.add('active');
+
+            // Focus search input
+            const searchInput = this.searchDropdown.querySelector('.search-input');
+            setTimeout(() => searchInput?.focus(), 100);
+        }
+
+        closeSearch() {
+            this.searchDropdown?.classList.remove('active');
+            this.searchOverlay?.classList.remove('active');
+        }
+
+        setupMegaMenu() {
+            const dropdownToggles = document.querySelectorAll('[data-nav-dropdown-toggle]');
+
+            dropdownToggles.forEach(toggle => {
+                const dropdown = toggle.nextElementSibling;
+
+                // Mouse events
+                toggle.addEventListener('mouseenter', () => {
+                    this.openDropdown(toggle, dropdown);
+                });
+
+                toggle.parentElement.addEventListener('mouseleave', () => {
+                    this.closeDropdown(toggle, dropdown);
+                });
+
+                // Keyboard events
+                toggle.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.toggleDropdown(toggle, dropdown);
+                    }
+                });
+            });
+        }
+
+        openDropdown(toggle, dropdown) {
+            toggle.setAttribute('aria-expanded', 'true');
+            dropdown.classList.add('active');
+        }
+
+        closeDropdown(toggle, dropdown) {
+            toggle.setAttribute('aria-expanded', 'false');
+            dropdown.classList.remove('active');
+        }
+
+        toggleDropdown(toggle, dropdown) {
+            const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+
+            if (isOpen) {
+                this.closeDropdown(toggle, dropdown);
+            } else {
+                this.openDropdown(toggle, dropdown);
+            }
+        }
+
+        setupAnnouncement() {
+            this.announcementClose?.addEventListener('click', () => {
+                const announcement = document.getElementById('announcement-bar');
+                announcement.style.display = 'none';
+
+                // Save preference
+                try {
+                    localStorage.setItem('announcementClosed', 'true');
+                } catch (e) { }
+            });
+
+            // Check if announcement was previously closed
+            try {
+                if (localStorage.getItem('announcementClosed') === 'true') {
+                    const announcement = document.getElementById('announcement-bar');
+                    if (announcement) announcement.style.display = 'none';
+                }
+            } catch (e) { }
+        }
+
+        setupScrollAnimations() {
+            // Add scroll animations to header elements
+            const animationElements = this.header.querySelectorAll('.animate-on-scroll');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                    }
+                });
+            });
+
+            animationElements.forEach(el => observer.observe(el));
+        }
+    }
+
+    // Initialize header when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+        new PremiumHeader();
+    });
+</script>
+
+<style>
+    /* Header-specific styles that need to be inline */
+    .header {
+        position: relative;
+        z-index: 1000;
+        transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .header--sticky {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+    }
+
+    .header--scrolled {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .header--hidden {
+        transform: translateY(-100%);
+    }
+
+    .hamburger {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .hamburger-line {
+        width: 24px;
+        height: 2px;
+        background: currentColor;
+        transition: all 0.3s ease;
+    }
+
+    .mobile-menu-open .hamburger-line:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .mobile-menu-open .hamburger-line:nth-child(2) {
+        opacity: 0;
+    }
+
+    .mobile-menu-open .hamburger-line:nth-child(3) {
+        transform: rotate(-45deg) translate(7px, -6px);
+    }
+</style>
+
+{% schema %}
+{
+"name": "Header",
+"class": "shopify-section-header",
+"settings": [
+{
+"type": "header",
+"content": "Logo"
+},
+{
+"type": "image_picker",
+"id": "logo",
+"label": "Logo image"
+},
+{
+"type": "image_picker",
+"id": "logo_mobile",
+"label": "Mobile logo image",
+"info": "Optional. Use a simplified version for mobile devices."
+},
+{
+"type": "range",
+"id": "logo_width",
+"min": 50,
+"max": 300,
+"step": 10,
+"unit": "px",
+"label": "Logo width",
+"default": 150
+},
+{
+"type": "header",
+"content": "Navigation"
+},
+{
+"type": "link_list",
+"id": "menu",
+"label": "Menu",
+"default": "main-menu"
+},
+{
+"type": "select",
+"id": "header_style",
+"label": "Header style",
+"options": [
+{
+"value": "classic",
+"label": "Classic"
+},
+{
+"value": "minimal",
+"label": "Minimal"
+},
+{
+"value": "centered",
+"label": "Centered"
+}
+],
+"default": "classic"
+},
+{
+"type": "checkbox",
+"id": "enable_sticky_header",
+"label": "Enable sticky header",
+"default": true
+},
+{
+"type": "header",
+"content": "Top Header"
+},
+{
+"type": "checkbox",
+"id": "show_top_header",
+"label": "Show top header bar",
+"default": false
+},
+{
+"type": "text",
+"id": "header_phone",
+"label": "Phone number"
+},
+{
+"type": "text",
+"id": "header_email",
+"label": "Email address"
+},
+{
+"type": "checkbox",
+"id": "show_currency_selector",
+"label": "Show currency selector",
+"default": false
+},
+{
+"type": "checkbox",
+"id": "show_language_selector",
+"label": "Show language selector",
+"default": false
+},
+{
+"type": "header",
+"content": "Header Features"
+},
+{
+"type": "checkbox",
+"id": "show_search_bar",
+"label": "Show search bar",
+"default": true
+},
+{
+"type": "checkbox",
+"id": "show_wishlist",
+"label": "Show wishlist icon",
+"default": true
+},
+{
+"type": "checkbox",
+"id": "show_compare",
+"label": "Show compare icon",
+"default": false
+},
+{
+"type": "header",
+"content": "Mega Menu"
+},
+{
+"type": "product",
+"id": "mega_menu_featured_product",
+"label": "Featured product in mega menu",
+"info": "Optional product to showcase in dropdown menus"
+},
+{
+"type": "header",
+"content": "Announcement Bar"
+},
+{
+"type": "richtext",
+"id": "announcement_text",
+"label": "Announcement text",
+"info": "Leave blank to hide announcement bar"
+},
+{
+"type": "url",
+"id": "announcement_link",
+"label": "Announcement link"
+},
+{
+"type": "text",
+"id": "announcement_cta_text",
+"label": "Call to action text",
+"default": "Shop Now"
+},
+{
+"type": "header",
+"content": "Social Media"
+},
+{
+"type": "url",
+"id": "social_facebook_link",
+"label": "Facebook"
+},
+{
+"type": "url",
+"id": "social_instagram_link",
+"label": "Instagram"
+},
+{
+"type": "url",
+"id": "social_twitter_link",
+"label": "Twitter"
+},
+{
+"type": "url",
+"id": "social_youtube_link",
+"label": "YouTube"
+},
+{
+"type": "url",
+"id": "social_tiktok_link",
+"label": "TikTok"
+}
+]
+}
+{% endschema %}

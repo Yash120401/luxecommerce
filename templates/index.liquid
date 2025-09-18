@@ -1,0 +1,870 @@
+<!-- ================================================== -->
+<!-- LuxeCommerce Premium Homepage Template -->
+<!-- Advanced Layout with Dynamic Sections & Premium Features -->
+<!-- ================================================== -->
+
+<!-- Page Wrapper -->
+<div class="page-wrapper page-wrapper--homepage" data-page="index">
+  <!-- Homepage Sections -->
+  <main class="main-content" role="main">
+    <!-- Dynamic Sections from Theme Editor -->
+    {%- for section in section -%}
+      {% render 'section-wrapper', section: section %}
+    {%- endfor -%}
+
+    <!-- Default Sections (if no sections configured) -->
+    {%- if section.settings == blank -%}
+      <!-- Hero Banner Section -->
+      <section class="section hero-section">
+        <div class="container">
+          <div class="hero-content text-center">
+            <h1 class="hero-title animate-on-scroll" data-animation="fadeInUp">Welcome to {{ shop.name }}</h1>
+            <p class="hero-description animate-on-scroll" data-animation="fadeInUp" data-delay="200">
+              {{
+                shop.description
+                | default: 'Discover premium products with exceptional quality and unmatched customer service.'
+              }}
+            </p>
+            <div class="hero-actions animate-on-scroll" data-animation="fadeInUp" data-delay="400">
+              <a href="{{ collections.all.url }}" class="button button--primary button--large">
+                {% render 'icon', icon: 'shopping-bag' %}
+                <span>Shop Now</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Collections -->
+      {%- if collections.size > 0 -%}
+        <section class="section featured-collections-section">
+          <div class="container">
+            <div class="section-header text-center">
+              <h2 class="section-title animate-on-scroll" data-animation="fadeInUp">Featured Collections</h2>
+              <p class="section-description animate-on-scroll" data-animation="fadeInUp" data-delay="200">
+                Explore our curated collections of premium products
+              </p>
+            </div>
+
+            <div class="collections-grid animate-on-scroll" data-animation="fadeInUp" data-delay="400">
+              {%- for collection in collections limit: 6 -%}
+                {%- unless collection.handle == 'frontpage' -%}
+                  <div class="collection-card">
+                    <a href="{{ collection.url }}" class="collection-card__link">
+                      <div class="collection-card__image">
+                        {%- if collection.featured_image -%}
+                          <img
+                            src="{{ collection.featured_image | image_url: width: 400 }}"
+                            alt="{{ collection.featured_image.alt | escape }}"
+                            loading="lazy"
+                          >
+                        {%- else -%}
+                          <div class="collection-card__placeholder">
+                            {% render 'icon', icon: 'image', size: 'large' %}
+                          </div>
+                        {%- endif -%}
+                        <div class="collection-card__overlay">
+                          <div class="collection-card__content">
+                            <h3 class="collection-card__title">{{ collection.title }}</h3>
+                            <p class="collection-card__count">{{ collection.products_count }} Products</p>
+                          </div>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                {%- endunless -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        </section>
+      {%- endif -%}
+
+      <!-- Featured Products -->
+      {%- if collections.frontpage.products.size > 0 or collections.all.products.size > 0 -%}
+        <section class="section featured-products-section">
+          <div class="container">
+            <div class="section-header text-center">
+              <h2 class="section-title animate-on-scroll" data-animation="fadeInUp">Featured Products</h2>
+              <p class="section-description animate-on-scroll" data-animation="fadeInUp" data-delay="200">
+                Handpicked products just for you
+              </p>
+            </div>
+
+            <div class="products-grid animate-on-scroll" data-animation="fadeInUp" data-delay="400">
+              {%- liquid
+                if collections.frontpage.products.size > 0
+                  assign featured_products = collections.frontpage.products
+                else
+                  assign featured_products = collections.all.products
+                endif
+              -%}
+
+              {%- for product in featured_products limit: 8 -%}
+                {%
+                  render 'product-card',
+                  product: product,
+                  show_vendor: true,
+                  show_reviews: true,
+                  enable_quick_view: true,
+                  enable_wishlist: true,
+                  animation_delay: forloop.index0 | times: 100
+                %}
+              {%- endfor -%}
+            </div>
+
+            <div class="section-footer text-center animate-on-scroll" data-animation="fadeInUp" data-delay="600">
+              <a href="{{ collections.all.url }}" class="button button--secondary button--large">
+                View All Products
+                {% render 'icon', icon: 'arrow-right' %}
+              </a>
+            </div>
+          </div>
+        </section>
+      {%- endif -%}
+    {%- endif -%}
+
+    <!-- Newsletter Signup Section -->
+    <section class="section newsletter-section bg-primary text-white">
+      <div class="container">
+        <div class="newsletter-content text-center">
+          <div class="newsletter-icon animate-on-scroll" data-animation="zoomIn">
+            {% render 'icon', icon: 'mail', size: 'xlarge' %}
+          </div>
+          <h2 class="newsletter-title animate-on-scroll" data-animation="fadeInUp" data-delay="200">Stay Updated</h2>
+          <p class="newsletter-description animate-on-scroll" data-animation="fadeInUp" data-delay="300">
+            Subscribe to get special offers, free giveaways, and exclusive deals.
+          </p>
+
+          <form
+            class="newsletter-form animate-on-scroll"
+            data-animation="fadeInUp"
+            data-delay="400"
+            data-newsletter-form
+            action="/contact"
+            method="post"
+            accept-charset="UTF-8"
+          >
+            <input type="hidden" name="form_type" value="customer">
+            <input type="hidden" name="contact[tags]" value="newsletter">
+
+            <div class="newsletter-input-group">
+              <input
+                type="email"
+                name="contact[email]"
+                class="newsletter-input"
+                placeholder="Enter your email address"
+                required
+              >
+              <button type="submit" class="newsletter-submit button button--accent">
+                Subscribe
+                {% render 'icon', icon: 'arrow-right' %}
+              </button>
+            </div>
+
+            <div class="newsletter-privacy">
+              <small>We respect your privacy. Unsubscribe at any time.</small>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Indicators -->
+    <section class="section trust-section">
+      <div class="container">
+        <div class="trust-indicators">
+          <div class="trust-item animate-on-scroll" data-animation="fadeInUp" data-delay="100">
+            <div class="trust-icon">
+              {% render 'icon', icon: 'truck', size: 'large', class: 'icon--accent' %}
+            </div>
+            <div class="trust-content">
+              <h4 class="trust-title">Free Shipping</h4>
+              <p class="trust-description">On orders over $100</p>
+            </div>
+          </div>
+
+          <div class="trust-item animate-on-scroll" data-animation="fadeInUp" data-delay="200">
+            <div class="trust-icon">
+              {% render 'icon', icon: 'shield-check', size: 'large', class: 'icon--accent' %}
+            </div>
+            <div class="trust-content">
+              <h4 class="trust-title">Secure Payment</h4>
+              <p class="trust-description">100% protected checkout</p>
+            </div>
+          </div>
+
+          <div class="trust-item animate-on-scroll" data-animation="fadeInUp" data-delay="300">
+            <div class="trust-icon">
+              {% render 'icon', icon: 'headphones', size: 'large', class: 'icon--accent' %}
+            </div>
+            <div class="trust-content">
+              <h4 class="trust-title">24/7 Support</h4>
+              <p class="trust-description">Always here to help</p>
+            </div>
+          </div>
+
+          <div class="trust-item animate-on-scroll" data-animation="fadeInUp" data-delay="400">
+            <div class="trust-icon">
+              {% render 'icon', icon: 'rotate-3d', size: 'large', class: 'icon--accent' %}
+            </div>
+            <div class="trust-content">
+              <h4 class="trust-title">Easy Returns</h4>
+              <p class="trust-description">30-day return policy</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instagram Feed (if enabled) -->
+    {%- if settings.instagram_enabled -%}
+      <section class="section instagram-section">
+        <div class="container">
+          <div class="section-header text-center">
+            <h2 class="section-title animate-on-scroll" data-animation="fadeInUp">
+              Follow Us @{{ settings.instagram_handle | default: shop.name | handle }}
+            </h2>
+            <p class="section-description animate-on-scroll" data-animation="fadeInUp" data-delay="200">
+              Get inspired by our community
+            </p>
+          </div>
+
+          <div class="instagram-feed" data-instagram-feed>
+            <!-- Instagram feed will be populated by JavaScript -->
+            <div class="instagram-loading">
+              <div class="loading-spinner"></div>
+              <p>Loading Instagram feed...</p>
+            </div>
+          </div>
+
+          <div class="section-footer text-center animate-on-scroll" data-animation="fadeInUp" data-delay="400">
+            <a
+              href="https://instagram.com/{{ settings.instagram_handle }}"
+              target="_blank"
+              rel="noopener"
+              class="button button--ghost button--large"
+            >
+              {% render 'icon', icon: 'instagram' %}
+              Follow on Instagram
+            </a>
+          </div>
+        </div>
+      </section>
+    {%- endif -%}
+
+    <!-- Recently Viewed Products -->
+    <div class="recently-viewed-container" data-recently-viewed style="display: none;">
+      <!-- Recently viewed products will be populated by JavaScript -->
+    </div>
+
+    <!-- AI Recommendations -->
+    {%- if settings.enable_ai_recommendations -%}
+      <section class="section ai-recommendations-section" style="display: none;">
+        <div class="container">
+          <div class="ai-recommendations" data-ai-recommendations="personalized" data-limit="6">
+            <!-- AI recommendations will be populated by JavaScript -->
+          </div>
+        </div>
+      </section>
+    {%- endif -%}
+  </main>
+</div>
+
+<!-- Homepage Structured Data -->
+{%- if enable_schema -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "alternateName": {{ shop.name | json }},
+      "url": {{ request.origin | append: page.url | json }},
+      "description": {{ page_description | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "{{ request.origin }}{{ routes.search_url }}?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": {{ shop.name | json }},
+        "url": {{ request.origin | json }}
+        {%- if shop.brand.logo -%}
+        ,
+        "logo": {
+          "@type": "ImageObject",
+          "url": {{ shop.brand.logo | image_url: width: 500 | json }}
+        }
+        {%- endif -%}
+      }
+    }
+  </script>
+
+  <!-- Organization Schema -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": {{ shop.name | json }},
+      "url": {{ request.origin | json }},
+      "description": {{ shop.description | json }},
+      {%- if shop.brand.logo -%}
+      "logo": {{ shop.brand.logo | image_url: width: 500 | json }},
+      {%- endif -%}
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "Customer Service",
+        "url": {{ request.origin | append: routes.contact_url | json }}
+      },
+      "sameAs": [
+        {%- if settings.social_facebook_link != blank -%}
+          {{ settings.social_facebook_link | json }}{%- unless forloop.last -%},{%- endunless -%}
+        {%- endif -%}
+        {%- if settings.social_instagram_link != blank -%}
+          {{ settings.social_instagram_link | json }}{%- unless forloop.last -%},{%- endunless -%}
+        {%- endif -%}
+        {%- if settings.social_twitter_link != blank -%}
+          {{ settings.social_twitter_link | json }}{%- unless forloop.last -%},{%- endunless -%}
+        {%- endif -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+<!-- Homepage Styles -->
+<style>
+  .page-wrapper--homepage {
+    overflow-x: hidden;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    padding: 6rem 0;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    pointer-events: none;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .hero-description {
+    font-size: 1.25rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Featured Collections */
+  .collections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .collection-card {
+    position: relative;
+    border-radius: var(--border-radius-large);
+    overflow: hidden;
+    transition: all 0.4s ease;
+    height: 300px;
+  }
+
+  .collection-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-premium);
+  }
+
+  .collection-card__link {
+    display: block;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .collection-card__image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .collection-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .collection-card:hover .collection-card__image img {
+    transform: scale(1.05);
+  }
+
+  .collection-card__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background: var(--color-background-alt, #f8f9fa);
+    color: var(--color-text-light);
+  }
+
+  .collection-card__overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    padding: 2rem;
+    color: white;
+  }
+
+  .collection-card__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .collection-card__count {
+    opacity: 0.9;
+    font-size: 0.9rem;
+  }
+
+  /* Featured Products */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  /* Newsletter Section */
+  .newsletter-section {
+    padding: 6rem 0;
+    background: var(--color-primary);
+    position: relative;
+  }
+
+  .newsletter-content {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .newsletter-icon {
+    margin-bottom: 2rem;
+  }
+
+  .newsletter-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .newsletter-description {
+    font-size: 1.125rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+  }
+
+  .newsletter-form {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .newsletter-input-group {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .newsletter-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius-large);
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    backdrop-filter: blur(10px);
+  }
+
+  .newsletter-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .newsletter-input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .newsletter-submit {
+    padding: 1rem 2rem;
+    white-space: nowrap;
+  }
+
+  .newsletter-privacy {
+    opacity: 0.8;
+    font-size: 0.875rem;
+  }
+
+  /* Trust Indicators */
+  .trust-indicators {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding: 4rem 0;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  .trust-icon {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(var(--color-accent-rgb), 0.1);
+    border-radius: 50%;
+  }
+
+  .trust-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .trust-description {
+    color: var(--color-text-light);
+    margin: 0;
+  }
+
+  /* Instagram Section */
+  .instagram-section {
+    padding: 6rem 0;
+    background: #fafafa;
+  }
+
+  .instagram-feed {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .instagram-loading {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem;
+    color: var(--color-text-light);
+  }
+
+  /* Section Utilities */
+  .section {
+    padding: 4rem 0;
+  }
+
+  .section-header {
+    margin-bottom: 3rem;
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-gold));
+    border-radius: 2px;
+  }
+
+  .section-description {
+    font-size: 1.125rem;
+    color: var(--color-text-light);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .section-footer {
+    margin-top: 3rem;
+  }
+
+  /* Background Utilities */
+  .bg-primary {
+    background: var(--color-primary);
+    color: white;
+  }
+
+  .text-white {
+    color: white;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .hero-section {
+      padding: 4rem 0;
+    }
+
+    .newsletter-input-group {
+      flex-direction: column;
+    }
+
+    .trust-item {
+      text-align: center;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .collections-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Loading States */
+  .loading-spinner {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(0,0,0,0.1);
+    border-top: 3px solid var(--color-accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+</style>
+
+<!-- Homepage JavaScript -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Initialize homepage features
+    initializeHomepage();
+  });
+
+  function initializeHomepage() {
+    // Initialize animations
+    initScrollAnimations();
+
+    // Initialize newsletter form
+    initNewsletterForm();
+
+    // Initialize Instagram feed
+    initInstagramFeed();
+
+    // Initialize recently viewed products
+    if (window.theme?.recentlyViewed) {
+      window.theme.recentlyViewed.displayProducts();
+    }
+
+    // Initialize AI recommendations
+    if (window.premiumFeatures?.aiRecommendations) {
+      initAIRecommendations();
+    }
+
+    // Track homepage view
+    trackHomepageView();
+  }
+
+  function initScrollAnimations() {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const delay = parseInt(entry.target.dataset.delay) || 0;
+            setTimeout(() => {
+              entry.target.classList.add('animate');
+            }, delay);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+      observer.observe(el);
+    });
+  }
+
+  function initNewsletterForm() {
+    const forms = document.querySelectorAll('[data-newsletter-form]');
+
+    forms.forEach((form) => {
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const email = form.querySelector('input[type="email"]').value;
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        // Show loading state
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="loading-spinner"></span> Subscribing...';
+
+        try {
+          const formData = new FormData(form);
+          const response = await fetch('/contact', {
+            method: 'POST',
+            body: formData,
+          });
+
+          if (response.ok) {
+            showNotification('Thank you for subscribing!', 'success');
+            form.reset();
+          } else {
+            throw new Error('Subscription failed');
+          }
+        } catch (error) {
+          showNotification('Something went wrong. Please try again.', 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Subscribe {% render "icon", icon: "arrow-right" %}';
+        }
+      });
+    });
+  }
+
+  function initInstagramFeed() {
+    const feedElement = document.querySelector('[data-instagram-feed]');
+    if (!feedElement) return;
+
+    // Simulate Instagram feed loading (replace with actual API integration)
+    setTimeout(() => {
+      const loadingElement = feedElement.querySelector('.instagram-loading');
+      if (loadingElement) {
+        loadingElement.style.display = 'none';
+      }
+
+      // In real implementation, populate with actual Instagram posts
+      console.log('Instagram feed would be loaded here');
+    }, 2000);
+  }
+
+  function initAIRecommendations() {
+    const aiContainer = document.querySelector('[data-ai-recommendations="personalized"]');
+    if (aiContainer) {
+      // Load personalized recommendations
+      window.premiumFeatures.aiRecommendations.loadRecommendations(aiContainer);
+    }
+  }
+
+  function trackHomepageView() {
+    // Track homepage view for analytics
+    if (typeof gtag !== 'undefined') {
+      gtag('event', 'page_view', {
+        page_title: 'Homepage',
+        page_location: window.location.href,
+        page_path: '/',
+      });
+    }
+
+    // Track for AI recommendations
+    if (window.premiumFeatures?.aiRecommendations) {
+      window.premiumFeatures.aiRecommendations.recordBehavior('pageViews', {
+        page: 'homepage',
+        timestamp: Date.now(),
+      });
+    }
+  }
+
+  function showNotification(message, type = 'info') {
+    const notification = document.createElement('div');
+    notification.className = `notification notification--${type}`;
+    notification.textContent = message;
+
+    // Style the notification
+    Object.assign(notification.style, {
+      position: 'fixed',
+      top: '2rem',
+      right: '2rem',
+      padding: '1rem 1.5rem',
+      background: type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#17a2b8',
+      color: 'white',
+      borderRadius: 'var(--border-radius)',
+      boxShadow: 'var(--shadow-large)',
+      zIndex: '10000',
+      transform: 'translateX(100%)',
+      transition: 'transform 0.3s ease',
+    });
+
+    document.body.appendChild(notification);
+
+    // Animate in
+    requestAnimationFrame(() => {
+      notification.style.transform = 'translateX(0)';
+    });
+
+    // Remove after delay
+    setTimeout(() => {
+      notification.style.transform = 'translateX(100%)';
+      setTimeout(() => notification.remove(), 300);
+    }, 5000);
+  }
+</script>
